@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="ixq0QE0qIjdKFhCxUaFKGb"><head data-page-node-id="IZYcHC8HCgLH1Xtyt9Ps76">
+<meta charset="utf-8" data-page-node-id="bmiIRgGDteBeq3S22vzhV1">
+<meta name="viewport" content="width=device-width,initial-scale=1" data-page-node-id="RNkCBhH77haD2g8FsPDarn">
+<title>AI 发展史 · 时间之河</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#11151A; --card:#161B20; --panelc:#191E24;
+  --ink:#E8E3D7; --ink2:#A8A69C; --ink3:#7A7972;
+  --line:#282F36; --line2:#202730; --accent:#C9A227; --accent2:#E2C169;
+  --on-accent:#141719; --ctl:#1B2127; --ctl-hover:#232B32; --chip:#1A2026;
+  --input:#14191E; --input-focus:#11161B; --soft2:#232A31; --track:#2C343B; --thumbbg:#12171B;
+  --backdrop:rgba(6,8,10,.7); --scroll:#2F373F; --body-text:#C6C3B9; --soft-text:#BAB7AD;
+  --del-bd:#4A342C; --del-bg:#241A17; --del-fg:#D99C7F;
+  --stage-shadow:0 1px 0 rgba(255,255,255,.02) inset, 0 20px 60px -50px #000;
+  --panel-shadow:-40px 0 80px -60px #000;
+}
+body.day{
+  color-scheme:light;
+  --bg:#FBF9F4; --card:#FFFFFF; --panelc:#FFFFFF;
+  --ink:#24231F; --ink2:#6E6A60; --ink3:#9A958A;
+  --line:#E9E4D9; --line2:#F1ECE2; --accent:#C0512C; --accent2:#A8452A;
+  --on-accent:#fff; --ctl:#FFFFFF; --ctl-hover:#F6F2E9; --chip:#FFFFFF;
+  --input:#FCFBF7; --input-focus:#FFFFFF; --soft2:#F5F1E7; --track:#DDD7CA; --thumbbg:#FFFFFF;
+  --backdrop:rgba(28,26,22,.34); --scroll:#D3D1C7; --body-text:#3B3933; --soft-text:#4A4740;
+  --del-bd:#E6CFC7; --del-bg:#FCF2EE; --del-fg:#A8452A;
+  --stage-shadow:0 1px 2px rgba(36,35,31,.04);
+  --panel-shadow:-18px 0 40px -30px rgba(36,35,31,.35);
+}
+*{box-sizing:border-box}
+::selection{background:rgba(201,162,39,.3);color:#FFF8E7}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+header{max-width:1320px;margin:0 auto;padding:46px 34px 0}
+.brand{font-size:11.5px;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase}
+h1{
+  font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+  font-size:clamp(27px,3.2vw,40px);font-weight:600;letter-spacing:.04em;
+  margin:18px 0 14px;line-height:1.28;
+}
+h1 em{font-style:normal;color:var(--accent);padding:0 .1em}
+.sub{font-size:13.5px;line-height:1.95;color:var(--ink2);max-width:620px;margin:0}
+.toolbar{
+  max-width:1320px;margin:30px auto 0;padding:0 34px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;
+}
+.ctl{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink2)}
+.ctl select{
+  font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;
+  background:var(--ctl);color:var(--ink);cursor:pointer;outline:none;
+}
+.ctl select:focus{border-color:#4A555F}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:150px;height:3px;border-radius:3px;
+  background:var(--track);outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:var(--thumbbg);border:2px solid var(--accent);cursor:pointer;
+  box-shadow:0 0 0 3px rgba(201,162,39,.12);
+}
+#spanTxt{font-variant-numeric:tabular-nums;color:var(--ink3);min-width:44px}
+.btn{
+  font:inherit;font-size:12.5px;padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--ctl);color:var(--ink);cursor:pointer;
+  transition:.2s;
+}
+.btn:hover{background:var(--ctl-hover);border-color:#3A444D}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:500}
+.btn.primary:hover{filter:brightness(1.08)}
+.chips{
+  max-width:1320px;margin:20px auto 0;padding:0 34px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.chip{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink2);cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.chip:hover{border-color:#3E484F;background:var(--ctl-hover);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
+.chip.winter{color:#8C949C}
+.chip.winter::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6F7883;margin-right:6px;vertical-align:1px}
+
+.stage{
+  max-width:1320px;margin:16px auto 0;padding:10px 8px 4px;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--stage-shadow);
+}
+
+.mm{max-width:1320px;margin:12px auto 0;padding:0 34px}
+.mm-track{
+  position:relative;height:32px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);overflow:hidden;cursor:pointer;touch-action:none;user-select:none;
+}
+.mm-band{position:absolute;top:0;bottom:0;opacity:.45}
+.mm-now{position:absolute;top:0;bottom:0;width:1px;background:var(--accent);opacity:.85}
+.mm-win{
+  position:absolute;top:0;bottom:0;cursor:grab;
+  background:transparent;
+  border-left:2px solid var(--accent);border-right:2px solid var(--accent);
+}
+.mm-win::before{content:"";position:absolute;inset:0;background:var(--accent);opacity:.16}
+.mm-win::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent)}
+.mm-track:active .mm-win{cursor:grabbing}
+#chartWrap{position:relative;width:100%}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.node{cursor:pointer}
+.node .dot{transition:stroke-width .15s}
+.node:hover .dot{stroke-width:3.5}
+.node:hover text{font-weight:600}
+.eraBand{cursor:pointer}
+.eraBand:hover{opacity:.92}
+.legend{
+  max-width:1320px;margin:0 auto;padding:14px 34px 46px;
+  display:flex;flex-wrap:wrap;gap:8px 26px;font-size:12px;color:var(--ink3);line-height:1.8;
+}
+.legend b{color:var(--ink2);font-weight:500}
+
+#chartWrap{touch-action:none}
+.credit{
+  max-width:1320px;margin:-30px auto 0;padding:0 34px 30px;
+  font-size:10px;letter-spacing:.08em;color:var(--ink3);opacity:.55;
+  text-align:right;user-select:none;
+}
+
+.panel-clip{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;
+}
+.panel{
+  position:absolute;top:0;right:0;height:100%;width:412px;max-width:100%;
+  background:var(--panelc);border-left:1px solid var(--line);
+  pointer-events:auto;
+  transform:translateX(104%);transition:transform .38s cubic-bezier(.22,.72,.18,1);
+  overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:var(--panel-shadow);
+}
+.panel::-webkit-scrollbar{width:9px}
+.panel::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:9px;border:3px solid var(--panelc)}
+.panel.open{transform:translateX(0);visibility:visible;transition:transform .38s cubic-bezier(.22,.72,.18,1)}
+.panel-inner{padding:34px 32px 48px}
+.p-close{
+  position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--line);background:var(--ctl);cursor:pointer;color:var(--ink2);
+  font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.p-close:hover{background:var(--ctl-hover);color:var(--ink)}
+.p-kind{font-size:11px;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase}
+.p-year{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:42px;line-height:1.1;
+  font-weight:600;color:var(--accent);margin:12px 0 6px;letter-spacing:.02em;
+}
+.p-title{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:23px;line-height:1.45;
+  font-weight:600;margin:0 0 16px;
+}
+.p-badge{
+  display:inline-block;font-size:11.5px;padding:4px 10px;border-radius:6px;
+  background:var(--soft2);color:var(--soft-text);margin-bottom:18px;
+}
+.p-body{font-size:13.8px;line-height:2.05;color:var(--body-text);margin:0 0 18px}
+.p-why{
+  border-left:2px solid var(--accent);padding:2px 0 2px 15px;margin:0 0 24px;
+  font-size:13.2px;line-height:1.85;color:var(--soft-text);
+}
+.p-why span{display:block;font-size:11px;letter-spacing:.16em;color:var(--ink3);margin-bottom:6px}
+.p-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.p-tag{
+  font-size:12px;padding:5px 10px;border-radius:7px;background:var(--soft2);
+  color:var(--soft-text);cursor:pointer;border:1px solid transparent;
+}
+.p-tag:hover{border-color:#41494F;color:var(--accent2)}
+.p-nav{display:flex;gap:10px;border-top:1px solid var(--line2);padding-top:20px}
+.p-nav button{
+  flex:1;font:inherit;font-size:12.5px;padding:11px 11px;border-radius:10px;
+  border:1px solid var(--line);background:var(--ctl);cursor:pointer;color:var(--ink2);
+  text-align:left;line-height:1.55;transition:.2s;
+}
+.p-nav button:hover{background:var(--ctl-hover);color:var(--ink);border-color:#3B454D}
+.p-list{list-style:none;padding:0;margin:0 0 26px}
+.p-list li{
+  padding:13px 0;border-bottom:1px solid var(--line2);cursor:pointer;
+  display:flex;gap:12px;align-items:baseline;font-size:13.4px;line-height:1.65;
+}
+.p-list li:hover{color:var(--accent2)}
+.p-list .y{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:42px}
+.p-del{
+  font:inherit;font-size:12px;padding:8px 13px;border-radius:8px;border:1px solid var(--del-bd);
+  background:var(--del-bg);color:var(--del-fg);cursor:pointer;margin-right:8px;
+}
+.p-del:hover{filter:brightness(1.06)}
+
+.modal{
+  position:fixed;inset:0;background:var(--backdrop);z-index:60;
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(3px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:420px;max-width:100%;background:var(--panelc);border:1px solid var(--line);
+  border-radius:18px;padding:28px;
+  box-shadow:0 40px 100px -40px #000;
+}
+.modal-card h3{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0 0 7px;font-weight:600;
+}
+.modal-card p.hint2{font-size:12.5px;color:var(--ink3);margin:0 0 20px;line-height:1.75}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--ink2);margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;font:inherit;font-size:13.5px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--input);outline:none;resize:vertical;color:var(--ink);
+}
+.field input:focus,.field textarea:focus{border-color:#4A555F;background:var(--input-focus)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+
+@media (max-width:820px){
+  header,.toolbar,.chips,.legend{padding-left:18px;padding-right:18px}
+  .stage{margin:12px 10px 0;border-radius:14px}
+  .panel{
+    top:auto;bottom:0;right:0;left:0;width:100%;height:76%;
+    transform:translateY(104%);border-left:none;border-top:1px solid var(--line);
+    border-radius:18px 18px 0 0;
+  }
+  .p-year{font-size:32px}
+  .p-title{font-size:20px}
+  input[type=range]{width:110px}
+}
+</style>
+<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
+<body data-page-node-id="fHh9L5Af1Eu6nW4y7G5iWJ" class="night" style="">
+
+<header data-page-node-id="amAqYGrtrJUqgqs9d52cE9">
+  <div class="brand" data-page-node-id="RVJFvWVQGQCUIIUXus47tI" style="">曲阜师范大学 · 智传曲园 AI 创意大赛</div>
+  <h1 data-page-node-id="6kLooEilwxXMmSINbImPxb">AI 发展史 <em data-page-node-id="iasJO6CF6lsv4Nez6mN2xq">·</em> 时间之河</h1>
+  <p class="sub" data-page-node-id="GP6BH7m8amtGAlrhdAUprm">83 年里，AI 起落三次。这条河从一根细线开始，越靠近现在越厚重——那是事件变密、影响变广的形状。滚轮缩放、拖拽平移，点击任何一个节点、关键词或年代色带，读它背后的资料。</p>
+</header>
+
+<div class="toolbar" data-page-node-id="cyDGD2vvCSNnmCbTOxU0CE">
+  <div class="ctl" data-page-node-id="r0rG0IuSmtC1VC8W7vFX83">
+    <span data-page-node-id="RoI96yJqZQjmIXWFu5EEZk">分度值</span>
+    <select id="step" data-page-node-id="2NosdWLn5BWgdK3QzHFFfg">
+      <option value="20" data-page-node-id="ta8k6bhsjloU0tat9OTmel">20 年</option>
+      <option value="10" selected="" data-page-node-id="NYf7XREFbpl0CrI5AiP82N">10 年</option>
+      <option value="5" data-page-node-id="Y4QBcrVOC99VquTeNVny4q">5 年</option>
+      <option value="2" data-page-node-id="7DWnP2yKqXKcyy9NnGmClJ">2 年</option>
+      <option value="1" data-page-node-id="XUbfW9to9kssqFIQDUpmAM">1 年</option>
+    </select>
+  </div>
+  <div class="ctl" data-page-node-id="2M147uHoLftjEJQPYSUaVZ">
+    <span data-page-node-id="WWPSjFUHORIy7EkAxCKq1j">时间跨度</span>
+    <input id="zoom" type="range" min="0" max="100" value="0" step="1" data-page-node-id="COWq5IYSdlXe6y2joGFoDm">
+    <span id="spanTxt" data-page-node-id="K4I1CP1CqsoJ622jTGJx7c">108 年</span>
+  </div>
+  <button class="btn" id="reset" data-page-node-id="40mMIG69h3ukHaZEkIDhxZ">复位全景</button>
+  <button class="btn" id="themeBtn" title="在夜航深色与宣纸浅色之间切换" data-page-node-id="tywUQsVkSUCflnGtfPc6nr" style="white-space: pre-wrap;">☾ 切换宣纸版</button>
+  <button class="btn primary" id="addFut" data-page-node-id="f9BZBvOeHi0kYPLaZNnxc4" style="">＋ 添加我的预测​</button>
+</div>
+
+<div class="chips" id="chips" data-page-node-id="P12aucjk6wsv7dmzLM2Aza"><button class="chip" data-chiptype="tag" data-value="达特茅斯会议" data-i="0">达特茅斯会议</button><button class="chip" data-chiptype="tag" data-value="图灵测试" data-i="1">图灵测试</button><button class="chip winter" data-chiptype="era" data-value="a3" data-i="2">第一次AI寒冬</button><button class="chip winter" data-chiptype="era" data-value="a5" data-i="3">第二次AI寒冬</button><button class="chip" data-chiptype="tag" data-value="符号主义" data-i="4">符号主义</button><button class="chip" data-chiptype="tag" data-value="连接主义" data-i="5">连接主义</button><button class="chip" data-chiptype="tag" data-value="反向传播" data-i="6">反向传播</button><button class="chip" data-chiptype="tag" data-value="深度学习" data-i="7">深度学习</button><button class="chip" data-chiptype="tag" data-value="Transformer" data-i="8">Transformer</button><button class="chip" data-chiptype="tag" data-value="大模型" data-i="9">大模型</button><button class="chip" data-chiptype="tag" data-value="生成式AI" data-i="10">生成式AI</button><button class="chip" data-chiptype="tag" data-value="强化学习" data-i="11">强化学习</button><button class="chip" data-chiptype="tag" data-value="开源" data-i="12">开源</button><button class="chip" data-chiptype="tag" data-value="智能体" data-i="13">智能体</button></div>
+
+<div class="stage" data-page-node-id="RVpDePJLaw8EkPDgR6eBfp">
+  <div id="chartWrap" data-page-node-id="HvWDHUWsvloHZ1BEkmtUkR"><svg id="chart" role="img" aria-label="人工智能发展史交互时间轴" data-page-node-id="hgDDC8fAadFUmdRSkGpc9g" viewBox="0 0 1028 520" width="1028" height="520"><defs><desc>© 2026 《AI 发展史 · 时间之河》 · 原创设计，转载请注明出处</desc><linearGradient id="riverGrad" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="972" y2="0"><stop offset="6.414%" stop-color="#8B6BF0" stop-opacity="0.96"></stop><stop offset="18.414%" stop-color="#3F8CEA" stop-opacity="0.96"></stop><stop offset="18.414%" stop-color="#3F8CEA" stop-opacity="0.96"></stop><stop offset="35.030%" stop-color="#3E7C8C" stop-opacity="0.96"></stop><stop offset="35.030%" stop-color="#3E7C8C" stop-opacity="0.96"></stop><stop offset="40.568%" stop-color="#22B49B" stop-opacity="0.96"></stop><stop offset="40.568%" stop-color="#22B49B" stop-opacity="0.96"></stop><stop offset="47.030%" stop-color="#4E7A46" stop-opacity="0.96"></stop><stop offset="47.030%" stop-color="#4E7A46" stop-opacity="0.96"></stop><stop offset="52.568%" stop-color="#A9C93C" stop-opacity="0.96"></stop><stop offset="52.568%" stop-color="#A9C93C" stop-opacity="0.96"></stop><stop offset="70.107%" stop-color="#F09A2E" stop-opacity="0.96"></stop><stop offset="70.107%" stop-color="#F09A2E" stop-opacity="0.96"></stop><stop offset="79.337%" stop-color="#EE4E38" stop-opacity="0.96"></stop><stop offset="79.337%" stop-color="#EE4E38" stop-opacity="0.96"></stop><stop offset="83.814%" stop-color="#EE4E38" stop-opacity="0.96"></stop></linearGradient><linearGradient id="riverSheen" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="344"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.20"></stop><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="80%" stop-color="#000000" stop-opacity="0.22"></stop><stop offset="100%" stop-color="#000000" stop-opacity="0"></stop></linearGradient><linearGradient id="axisGrad" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="972" y2="0"><stop offset="0%" stop-color="#333B43" stop-opacity="0.12"></stop><stop offset="10%" stop-color="#333B43" stop-opacity="1"></stop><stop offset="90%" stop-color="#333B43" stop-opacity="1"></stop><stop offset="100%" stop-color="#333B43" stop-opacity="0.12"></stop></linearGradient></defs><rect x="0" y="0" width="1028" height="520" fill="#14191E"></rect><rect x="116.62679646898732" y="54" width="109.68000000000009" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a1"></rect><text x="171.46679646898735" y="44" text-anchor="middle" font-size="11.5" fill="#8B6BF0" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">萌芽</text><rect x="226.30679646898741" y="54" width="151.86461538461546" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a2"></rect><text x="302.23910416129513" y="44" text-anchor="middle" font-size="11.5" fill="#3F8CEA" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">黄金年代</text><rect x="378.1714118536029" y="54" width="50.621538461538535" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a3"></rect><rect x="428.7929503151414" y="54" width="59.05846153846153" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a4"></rect><text x="458.3221810843722" y="44" text-anchor="middle" font-size="11.5" fill="#22B49B" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">专家系统</text><rect x="487.85141185360294" y="54" width="50.62153846153865" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a5"></rect><rect x="538.4729503151416" y="54" width="160.30153846153848" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a6"></rect><text x="618.6237195459108" y="44" text-anchor="middle" font-size="11.5" fill="#A9C93C" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">统计学习</text><rect x="698.7744887766801" y="54" width="84.36923076923074" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a7"></rect><text x="740.9591041612955" y="44" text-anchor="middle" font-size="11.5" fill="#F09A2E" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">深度学习</text><rect x="783.1437195459108" y="54" width="40.919076923076204" height="18" fill="url(#riverGrad)" opacity="0.9" class="eraBand" data-era="a8"></rect><rect x="58" y="54" width="914" height="410" fill="url(#riverGrad)" opacity="0.062" pointer-events="none"></rect><path d="M58.0,282.0 L61.0,282.0 L64.0,282.0 L67.0,282.0 L70.0,282.0 L73.0,282.0 L76.0,282.0 L79.0,282.0 L82.0,282.0 L85.0,282.0 L88.0,282.0 L91.0,282.0 L94.0,282.0 L97.0,282.0 L100.0,282.0 L103.0,282.0 L106.0,282.0 L109.0,282.0 L112.0,282.0 L115.0,282.0 L118.0,282.0 L121.0,282.0 L124.0,282.0 L127.0,282.0 L130.0,282.0 L133.0,282.0 L136.0,282.0 L139.0,282.0 L142.0,282.0 L145.0,282.0 L148.0,282.0 L151.0,282.0 L154.0,282.0 L157.0,282.0 L160.0,282.0 L163.0,282.0 L166.0,282.0 L169.0,282.0 L172.0,281.9 L175.0,281.9 L178.0,281.9 L181.0,281.9 L184.0,281.9 L187.0,281.9 L190.0,281.9 L193.0,281.9 L196.0,281.9 L199.0,281.9 L202.0,281.8 L205.0,281.8 L208.0,281.8 L211.0,281.8 L214.0,281.8 L217.0,281.8 L220.0,281.7 L223.0,281.7 L226.0,281.7 L229.0,281.7 L232.0,281.6 L235.0,281.6 L238.0,281.6 L241.0,281.6 L244.0,281.5 L247.0,281.5 L250.0,281.5 L253.0,281.4 L256.0,281.4 L259.0,281.4 L262.0,281.3 L265.0,281.3 L268.0,281.3 L271.0,281.2 L274.0,281.2 L277.0,281.2 L280.0,281.1 L283.0,281.1 L286.0,281.0 L289.0,281.0 L292.0,280.9 L295.0,280.9 L298.0,280.8 L301.0,280.8 L304.0,280.7 L307.0,280.7 L310.0,280.6 L313.0,280.6 L316.0,280.5 L319.0,280.5 L322.0,280.4 L325.0,280.3 L328.0,280.3 L331.0,280.2 L334.0,280.1 L337.0,280.1 L340.0,280.0 L343.0,279.9 L346.0,279.9 L349.0,279.8 L352.0,279.7 L355.0,279.6 L358.0,279.6 L361.0,279.5 L364.0,279.4 L367.0,279.3 L370.0,279.2 L373.0,279.1 L376.0,279.1 L379.0,279.0 L382.0,278.9 L385.0,278.8 L388.0,278.7 L391.0,278.6 L394.0,278.5 L397.0,278.4 L400.0,278.3 L403.0,278.2 L406.0,278.1 L409.0,278.0 L412.0,277.9 L415.0,277.8 L418.0,277.6 L421.0,277.5 L424.0,277.4 L427.0,277.3 L430.0,277.2 L433.0,277.1 L436.0,276.9 L439.0,276.8 L442.0,276.7 L445.0,276.6 L448.0,276.4 L451.0,276.3 L454.0,276.2 L457.0,276.0 L460.0,275.9 L463.0,275.8 L466.0,275.6 L469.0,275.5 L472.0,275.3 L475.0,275.2 L478.0,275.0 L481.0,274.9 L484.0,274.7 L487.0,274.6 L490.0,274.4 L493.0,274.2 L496.0,274.1 L499.0,273.9 L502.0,273.8 L505.0,273.6 L508.0,273.4 L511.0,273.2 L514.0,273.1 L517.0,272.9 L520.0,272.7 L523.0,272.5 L526.0,272.4 L529.0,272.2 L532.0,272.0 L535.0,271.8 L538.0,271.6 L541.0,271.4 L544.0,271.2 L547.0,271.0 L550.0,270.8 L553.0,270.6 L556.0,270.4 L559.0,270.2 L562.0,270.0 L565.0,269.8 L568.0,269.6 L571.0,269.3 L574.0,269.1 L577.0,268.9 L580.0,268.7 L583.0,268.5 L586.0,268.2 L589.0,268.0 L592.0,267.8 L595.0,267.5 L598.0,267.3 L601.0,267.1 L604.0,266.8 L607.0,266.6 L610.0,266.3 L613.0,266.1 L616.0,265.8 L619.0,265.6 L622.0,265.3 L625.0,265.1 L628.0,264.8 L631.0,264.5 L634.0,264.3 L637.0,264.0 L640.0,263.7 L643.0,263.5 L646.0,263.2 L649.0,262.9 L652.0,262.6 L655.0,262.3 L658.0,262.0 L661.0,261.8 L664.0,261.5 L667.0,261.2 L670.0,260.9 L673.0,260.6 L676.0,260.3 L679.0,260.0 L682.0,259.7 L685.0,259.4 L688.0,259.0 L691.0,258.7 L694.0,258.4 L697.0,258.1 L700.0,257.8 L703.0,257.4 L706.0,257.1 L709.0,256.8 L712.0,256.5 L715.0,256.1 L718.0,255.8 L721.0,255.4 L724.0,255.1 L727.0,254.7 L730.0,254.4 L733.0,254.0 L736.0,253.7 L739.0,253.3 L742.0,253.0 L745.0,252.6 L748.0,252.2 L751.0,251.9 L754.0,251.5 L757.0,251.1 L760.0,250.7 L763.0,250.4 L766.0,250.0 L769.0,249.6 L772.0,249.2 L775.0,248.8 L778.0,248.4 L781.0,248.0 L784.0,247.6 L787.0,247.2 L790.0,246.8 L793.0,246.4 L796.0,246.0 L799.0,245.6 L802.0,245.2 L805.0,244.7 L808.0,244.3 L811.0,243.9 L814.0,243.5 L817.0,243.0 L820.0,242.6 L823.0,242.2 L823.0,337.8 L820.0,337.4 L817.0,337.0 L814.0,336.5 L811.0,336.1 L808.0,335.7 L805.0,335.3 L802.0,334.8 L799.0,334.4 L796.0,334.0 L793.0,333.6 L790.0,333.2 L787.0,332.8 L784.0,332.4 L781.0,332.0 L778.0,331.6 L775.0,331.2 L772.0,330.8 L769.0,330.4 L766.0,330.0 L763.0,329.6 L760.0,329.3 L757.0,328.9 L754.0,328.5 L751.0,328.1 L748.0,327.8 L745.0,327.4 L742.0,327.0 L739.0,326.7 L736.0,326.3 L733.0,326.0 L730.0,325.6 L727.0,325.3 L724.0,324.9 L721.0,324.6 L718.0,324.2 L715.0,323.9 L712.0,323.5 L709.0,323.2 L706.0,322.9 L703.0,322.6 L700.0,322.2 L697.0,321.9 L694.0,321.6 L691.0,321.3 L688.0,321.0 L685.0,320.6 L682.0,320.3 L679.0,320.0 L676.0,319.7 L673.0,319.4 L670.0,319.1 L667.0,318.8 L664.0,318.5 L661.0,318.2 L658.0,318.0 L655.0,317.7 L652.0,317.4 L649.0,317.1 L646.0,316.8 L643.0,316.5 L640.0,316.3 L637.0,316.0 L634.0,315.7 L631.0,315.5 L628.0,315.2 L625.0,314.9 L622.0,314.7 L619.0,314.4 L616.0,314.2 L613.0,313.9 L610.0,313.7 L607.0,313.4 L604.0,313.2 L601.0,312.9 L598.0,312.7 L595.0,312.5 L592.0,312.2 L589.0,312.0 L586.0,311.8 L583.0,311.5 L580.0,311.3 L577.0,311.1 L574.0,310.9 L571.0,310.7 L568.0,310.4 L565.0,310.2 L562.0,310.0 L559.0,309.8 L556.0,309.6 L553.0,309.4 L550.0,309.2 L547.0,309.0 L544.0,308.8 L541.0,308.6 L538.0,308.4 L535.0,308.2 L532.0,308.0 L529.0,307.8 L526.0,307.6 L523.0,307.5 L520.0,307.3 L517.0,307.1 L514.0,306.9 L511.0,306.8 L508.0,306.6 L505.0,306.4 L502.0,306.2 L499.0,306.1 L496.0,305.9 L493.0,305.8 L490.0,305.6 L487.0,305.4 L484.0,305.3 L481.0,305.1 L478.0,305.0 L475.0,304.8 L472.0,304.7 L469.0,304.5 L466.0,304.4 L463.0,304.2 L460.0,304.1 L457.0,304.0 L454.0,303.8 L451.0,303.7 L448.0,303.6 L445.0,303.4 L442.0,303.3 L439.0,303.2 L436.0,303.1 L433.0,302.9 L430.0,302.8 L427.0,302.7 L424.0,302.6 L421.0,302.5 L418.0,302.4 L415.0,302.2 L412.0,302.1 L409.0,302.0 L406.0,301.9 L403.0,301.8 L400.0,301.7 L397.0,301.6 L394.0,301.5 L391.0,301.4 L388.0,301.3 L385.0,301.2 L382.0,301.1 L379.0,301.0 L376.0,300.9 L373.0,300.9 L370.0,300.8 L367.0,300.7 L364.0,300.6 L361.0,300.5 L358.0,300.4 L355.0,300.4 L352.0,300.3 L349.0,300.2 L346.0,300.1 L343.0,300.1 L340.0,300.0 L337.0,299.9 L334.0,299.9 L331.0,299.8 L328.0,299.7 L325.0,299.7 L322.0,299.6 L319.0,299.5 L316.0,299.5 L313.0,299.4 L310.0,299.4 L307.0,299.3 L304.0,299.3 L301.0,299.2 L298.0,299.2 L295.0,299.1 L292.0,299.1 L289.0,299.0 L286.0,299.0 L283.0,298.9 L280.0,298.9 L277.0,298.8 L274.0,298.8 L271.0,298.8 L268.0,298.7 L265.0,298.7 L262.0,298.7 L259.0,298.6 L256.0,298.6 L253.0,298.6 L250.0,298.5 L247.0,298.5 L244.0,298.5 L241.0,298.4 L238.0,298.4 L235.0,298.4 L232.0,298.4 L229.0,298.3 L226.0,298.3 L223.0,298.3 L220.0,298.3 L217.0,298.2 L214.0,298.2 L211.0,298.2 L208.0,298.2 L205.0,298.2 L202.0,298.2 L199.0,298.1 L196.0,298.1 L193.0,298.1 L190.0,298.1 L187.0,298.1 L184.0,298.1 L181.0,298.1 L178.0,298.1 L175.0,298.1 L172.0,298.1 L169.0,298.0 L166.0,298.0 L163.0,298.0 L160.0,298.0 L157.0,298.0 L154.0,298.0 L151.0,298.0 L148.0,298.0 L145.0,298.0 L142.0,298.0 L139.0,298.0 L136.0,298.0 L133.0,298.0 L130.0,298.0 L127.0,298.0 L124.0,298.0 L121.0,298.0 L118.0,298.0 L115.0,298.0 L112.0,298.0 L109.0,298.0 L106.0,298.0 L103.0,298.0 L100.0,298.0 L97.0,298.0 L94.0,298.0 L91.0,298.0 L88.0,298.0 L85.0,298.0 L82.0,298.0 L79.0,298.0 L76.0,298.0 L73.0,298.0 L70.0,298.0 L67.0,298.0 L64.0,298.0 L61.0,298.0 L58.0,298.0 Z" fill="url(#riverGrad)" stroke="rgba(228,223,211,0.16)" stroke-width="0.8"></path><path d="M58.0,282.0 L61.0,282.0 L64.0,282.0 L67.0,282.0 L70.0,282.0 L73.0,282.0 L76.0,282.0 L79.0,282.0 L82.0,282.0 L85.0,282.0 L88.0,282.0 L91.0,282.0 L94.0,282.0 L97.0,282.0 L100.0,282.0 L103.0,282.0 L106.0,282.0 L109.0,282.0 L112.0,282.0 L115.0,282.0 L118.0,282.0 L121.0,282.0 L124.0,282.0 L127.0,282.0 L130.0,282.0 L133.0,282.0 L136.0,282.0 L139.0,282.0 L142.0,282.0 L145.0,282.0 L148.0,282.0 L151.0,282.0 L154.0,282.0 L157.0,282.0 L160.0,282.0 L163.0,282.0 L166.0,282.0 L169.0,282.0 L172.0,281.9 L175.0,281.9 L178.0,281.9 L181.0,281.9 L184.0,281.9 L187.0,281.9 L190.0,281.9 L193.0,281.9 L196.0,281.9 L199.0,281.9 L202.0,281.8 L205.0,281.8 L208.0,281.8 L211.0,281.8 L214.0,281.8 L217.0,281.8 L220.0,281.7 L223.0,281.7 L226.0,281.7 L229.0,281.7 L232.0,281.6 L235.0,281.6 L238.0,281.6 L241.0,281.6 L244.0,281.5 L247.0,281.5 L250.0,281.5 L253.0,281.4 L256.0,281.4 L259.0,281.4 L262.0,281.3 L265.0,281.3 L268.0,281.3 L271.0,281.2 L274.0,281.2 L277.0,281.2 L280.0,281.1 L283.0,281.1 L286.0,281.0 L289.0,281.0 L292.0,280.9 L295.0,280.9 L298.0,280.8 L301.0,280.8 L304.0,280.7 L307.0,280.7 L310.0,280.6 L313.0,280.6 L316.0,280.5 L319.0,280.5 L322.0,280.4 L325.0,280.3 L328.0,280.3 L331.0,280.2 L334.0,280.1 L337.0,280.1 L340.0,280.0 L343.0,279.9 L346.0,279.9 L349.0,279.8 L352.0,279.7 L355.0,279.6 L358.0,279.6 L361.0,279.5 L364.0,279.4 L367.0,279.3 L370.0,279.2 L373.0,279.1 L376.0,279.1 L379.0,279.0 L382.0,278.9 L385.0,278.8 L388.0,278.7 L391.0,278.6 L394.0,278.5 L397.0,278.4 L400.0,278.3 L403.0,278.2 L406.0,278.1 L409.0,278.0 L412.0,277.9 L415.0,277.8 L418.0,277.6 L421.0,277.5 L424.0,277.4 L427.0,277.3 L430.0,277.2 L433.0,277.1 L436.0,276.9 L439.0,276.8 L442.0,276.7 L445.0,276.6 L448.0,276.4 L451.0,276.3 L454.0,276.2 L457.0,276.0 L460.0,275.9 L463.0,275.8 L466.0,275.6 L469.0,275.5 L472.0,275.3 L475.0,275.2 L478.0,275.0 L481.0,274.9 L484.0,274.7 L487.0,274.6 L490.0,274.4 L493.0,274.2 L496.0,274.1 L499.0,273.9 L502.0,273.8 L505.0,273.6 L508.0,273.4 L511.0,273.2 L514.0,273.1 L517.0,272.9 L520.0,272.7 L523.0,272.5 L526.0,272.4 L529.0,272.2 L532.0,272.0 L535.0,271.8 L538.0,271.6 L541.0,271.4 L544.0,271.2 L547.0,271.0 L550.0,270.8 L553.0,270.6 L556.0,270.4 L559.0,270.2 L562.0,270.0 L565.0,269.8 L568.0,269.6 L571.0,269.3 L574.0,269.1 L577.0,268.9 L580.0,268.7 L583.0,268.5 L586.0,268.2 L589.0,268.0 L592.0,267.8 L595.0,267.5 L598.0,267.3 L601.0,267.1 L604.0,266.8 L607.0,266.6 L610.0,266.3 L613.0,266.1 L616.0,265.8 L619.0,265.6 L622.0,265.3 L625.0,265.1 L628.0,264.8 L631.0,264.5 L634.0,264.3 L637.0,264.0 L640.0,263.7 L643.0,263.5 L646.0,263.2 L649.0,262.9 L652.0,262.6 L655.0,262.3 L658.0,262.0 L661.0,261.8 L664.0,261.5 L667.0,261.2 L670.0,260.9 L673.0,260.6 L676.0,260.3 L679.0,260.0 L682.0,259.7 L685.0,259.4 L688.0,259.0 L691.0,258.7 L694.0,258.4 L697.0,258.1 L700.0,257.8 L703.0,257.4 L706.0,257.1 L709.0,256.8 L712.0,256.5 L715.0,256.1 L718.0,255.8 L721.0,255.4 L724.0,255.1 L727.0,254.7 L730.0,254.4 L733.0,254.0 L736.0,253.7 L739.0,253.3 L742.0,253.0 L745.0,252.6 L748.0,252.2 L751.0,251.9 L754.0,251.5 L757.0,251.1 L760.0,250.7 L763.0,250.4 L766.0,250.0 L769.0,249.6 L772.0,249.2 L775.0,248.8 L778.0,248.4 L781.0,248.0 L784.0,247.6 L787.0,247.2 L790.0,246.8 L793.0,246.4 L796.0,246.0 L799.0,245.6 L802.0,245.2 L805.0,244.7 L808.0,244.3 L811.0,243.9 L814.0,243.5 L817.0,243.0 L820.0,242.6 L823.0,242.2 L823.0,337.8 L820.0,337.4 L817.0,337.0 L814.0,336.5 L811.0,336.1 L808.0,335.7 L805.0,335.3 L802.0,334.8 L799.0,334.4 L796.0,334.0 L793.0,333.6 L790.0,333.2 L787.0,332.8 L784.0,332.4 L781.0,332.0 L778.0,331.6 L775.0,331.2 L772.0,330.8 L769.0,330.4 L766.0,330.0 L763.0,329.6 L760.0,329.3 L757.0,328.9 L754.0,328.5 L751.0,328.1 L748.0,327.8 L745.0,327.4 L742.0,327.0 L739.0,326.7 L736.0,326.3 L733.0,326.0 L730.0,325.6 L727.0,325.3 L724.0,324.9 L721.0,324.6 L718.0,324.2 L715.0,323.9 L712.0,323.5 L709.0,323.2 L706.0,322.9 L703.0,322.6 L700.0,322.2 L697.0,321.9 L694.0,321.6 L691.0,321.3 L688.0,321.0 L685.0,320.6 L682.0,320.3 L679.0,320.0 L676.0,319.7 L673.0,319.4 L670.0,319.1 L667.0,318.8 L664.0,318.5 L661.0,318.2 L658.0,318.0 L655.0,317.7 L652.0,317.4 L649.0,317.1 L646.0,316.8 L643.0,316.5 L640.0,316.3 L637.0,316.0 L634.0,315.7 L631.0,315.5 L628.0,315.2 L625.0,314.9 L622.0,314.7 L619.0,314.4 L616.0,314.2 L613.0,313.9 L610.0,313.7 L607.0,313.4 L604.0,313.2 L601.0,312.9 L598.0,312.7 L595.0,312.5 L592.0,312.2 L589.0,312.0 L586.0,311.8 L583.0,311.5 L580.0,311.3 L577.0,311.1 L574.0,310.9 L571.0,310.7 L568.0,310.4 L565.0,310.2 L562.0,310.0 L559.0,309.8 L556.0,309.6 L553.0,309.4 L550.0,309.2 L547.0,309.0 L544.0,308.8 L541.0,308.6 L538.0,308.4 L535.0,308.2 L532.0,308.0 L529.0,307.8 L526.0,307.6 L523.0,307.5 L520.0,307.3 L517.0,307.1 L514.0,306.9 L511.0,306.8 L508.0,306.6 L505.0,306.4 L502.0,306.2 L499.0,306.1 L496.0,305.9 L493.0,305.8 L490.0,305.6 L487.0,305.4 L484.0,305.3 L481.0,305.1 L478.0,305.0 L475.0,304.8 L472.0,304.7 L469.0,304.5 L466.0,304.4 L463.0,304.2 L460.0,304.1 L457.0,304.0 L454.0,303.8 L451.0,303.7 L448.0,303.6 L445.0,303.4 L442.0,303.3 L439.0,303.2 L436.0,303.1 L433.0,302.9 L430.0,302.8 L427.0,302.7 L424.0,302.6 L421.0,302.5 L418.0,302.4 L415.0,302.2 L412.0,302.1 L409.0,302.0 L406.0,301.9 L403.0,301.8 L400.0,301.7 L397.0,301.6 L394.0,301.5 L391.0,301.4 L388.0,301.3 L385.0,301.2 L382.0,301.1 L379.0,301.0 L376.0,300.9 L373.0,300.9 L370.0,300.8 L367.0,300.7 L364.0,300.6 L361.0,300.5 L358.0,300.4 L355.0,300.4 L352.0,300.3 L349.0,300.2 L346.0,300.1 L343.0,300.1 L340.0,300.0 L337.0,299.9 L334.0,299.9 L331.0,299.8 L328.0,299.7 L325.0,299.7 L322.0,299.6 L319.0,299.5 L316.0,299.5 L313.0,299.4 L310.0,299.4 L307.0,299.3 L304.0,299.3 L301.0,299.2 L298.0,299.2 L295.0,299.1 L292.0,299.1 L289.0,299.0 L286.0,299.0 L283.0,298.9 L280.0,298.9 L277.0,298.8 L274.0,298.8 L271.0,298.8 L268.0,298.7 L265.0,298.7 L262.0,298.7 L259.0,298.6 L256.0,298.6 L253.0,298.6 L250.0,298.5 L247.0,298.5 L244.0,298.5 L241.0,298.4 L238.0,298.4 L235.0,298.4 L232.0,298.4 L229.0,298.3 L226.0,298.3 L223.0,298.3 L220.0,298.3 L217.0,298.2 L214.0,298.2 L211.0,298.2 L208.0,298.2 L205.0,298.2 L202.0,298.2 L199.0,298.1 L196.0,298.1 L193.0,298.1 L190.0,298.1 L187.0,298.1 L184.0,298.1 L181.0,298.1 L178.0,298.1 L175.0,298.1 L172.0,298.1 L169.0,298.0 L166.0,298.0 L163.0,298.0 L160.0,298.0 L157.0,298.0 L154.0,298.0 L151.0,298.0 L148.0,298.0 L145.0,298.0 L142.0,298.0 L139.0,298.0 L136.0,298.0 L133.0,298.0 L130.0,298.0 L127.0,298.0 L124.0,298.0 L121.0,298.0 L118.0,298.0 L115.0,298.0 L112.0,298.0 L109.0,298.0 L106.0,298.0 L103.0,298.0 L100.0,298.0 L97.0,298.0 L94.0,298.0 L91.0,298.0 L88.0,298.0 L85.0,298.0 L82.0,298.0 L79.0,298.0 L76.0,298.0 L73.0,298.0 L70.0,298.0 L67.0,298.0 L64.0,298.0 L61.0,298.0 L58.0,298.0 Z" fill="url(#riverSheen)" stroke="none" pointer-events="none"></path><path d="M824.062796468987,242 L972,242 L972,338 L824.062796468987,338" fill="rgba(201,162,39,0.10)" stroke="none"></path><path d="M824.062796468987,242 L972,242 M824.062796468987,338 L972,338" fill="none" stroke="#C9A227" stroke-width="1" stroke-dasharray="5 5" opacity="0.55"></path><rect x="824.062796468987" y="72" width="147.93720353101298" height="406" fill="#C9A227" opacity="0.05"></rect><line x1="824.062796468987" y1="72" x2="824.062796468987" y2="478" stroke="#C9A227" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"></line><text x="832.062796468987" y="88" text-anchor="start" font-size="11.5" fill="#C9A227" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">现在 · 2026</text><line x1="91.31602723821808" y1="78" x2="91.31602723821808" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="175.6852580074489" y1="78" x2="175.6852580074489" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="260.0544887766797" y1="78" x2="260.0544887766797" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="344.42371954591056" y1="78" x2="344.42371954591056" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="428.7929503151414" y1="78" x2="428.7929503151414" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="513.1621810843722" y1="78" x2="513.1621810843722" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="597.531411853603" y1="78" x2="597.531411853603" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="681.9006426228339" y1="78" x2="681.9006426228339" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="766.2698733920647" y1="78" x2="766.2698733920647" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="850.6391041612954" y1="78" x2="850.6391041612954" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="935.0083349305263" y1="78" x2="935.0083349305263" y2="478" stroke="#333B43" stroke-width="0.5" stroke-dasharray="1 7" opacity="0.3"></line><line x1="58" y1="478" x2="972" y2="478" stroke="url(#axisGrad)" stroke-width="1"></line><line x1="91.31602723821808" y1="478" x2="91.31602723821808" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="91.31602723821808" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">1940</text><line x1="175.6852580074489" y1="478" x2="175.6852580074489" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="175.6852580074489" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">1950</text><line x1="260.0544887766797" y1="478" x2="260.0544887766797" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="260.0544887766797" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">1960</text><line x1="344.42371954591056" y1="478" x2="344.42371954591056" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="344.42371954591056" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">1970</text><line x1="428.7929503151414" y1="478" x2="428.7929503151414" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="428.7929503151414" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">1980</text><line x1="513.1621810843722" y1="478" x2="513.1621810843722" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="513.1621810843722" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">1990</text><line x1="597.531411853603" y1="478" x2="597.531411853603" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="597.531411853603" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">2000</text><line x1="681.9006426228339" y1="478" x2="681.9006426228339" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="681.9006426228339" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">2010</text><line x1="766.2698733920647" y1="478" x2="766.2698733920647" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="766.2698733920647" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">2020</text><line x1="850.6391041612954" y1="478" x2="850.6391041612954" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="850.6391041612954" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">2030</text><line x1="935.0083349305263" y1="478" x2="935.0083349305263" y2="472" stroke="#3C454E" stroke-width="1"></line><text x="935.0083349305263" y="496" text-anchor="middle" font-size="11.5" fill="#7A7972" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif" letter-spacing="0.04em">2040</text><line x1="120.84525800744886" y1="215" x2="120.84525800744886" y2="276.9999341927067" stroke="#8B6BF0" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e1" opacity="1"><circle cx="120.84525800744886" cy="290" r="13.6" fill="#8B6BF0" opacity="0.1" pointer-events="none"></circle><circle cx="120.84525800744886" cy="290" r="5.6" fill="#14191E" stroke="#8B6BF0" stroke-width="2" class="dot"></circle><circle cx="120.84525800744886" cy="290" r="8.8" fill="none" stroke="#8B6BF0" stroke-width="0.9" opacity="0.45"></circle><text x="114.84525800744886" y="226" text-anchor="start" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">1943</tspan><tspan fill="#E4DFD3" font-size="13"> 人工神经元模型</tspan></text></g><line x1="178.21633493052542" y1="367" x2="178.21633493052542" y2="303.07007957406694" stroke="#8B6BF0" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e2" opacity="1"><circle cx="178.21633493052542" cy="290" r="13.6" fill="#8B6BF0" opacity="0.1" pointer-events="none"></circle><circle cx="178.21633493052542" cy="290" r="5.6" fill="#14191E" stroke="#8B6BF0" stroke-width="2" class="dot"></circle><circle cx="178.21633493052542" cy="290" r="8.8" fill="none" stroke="#8B6BF0" stroke-width="0.9" opacity="0.45"></circle><text x="178.21633493052542" y="356" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">1950</tspan><tspan fill="#E4DFD3" font-size="13"> 图灵测试</tspan></text></g><line x1="230.52525800744894" y1="189" x2="230.52525800744894" y2="276.65340697751805" stroke="#3F8CEA" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e5" opacity="1"><circle cx="230.52525800744894" cy="290" r="13.6" fill="#3F8CEA" opacity="0.1" pointer-events="none"></circle><circle cx="230.52525800744894" cy="290" r="5.6" fill="#14191E" stroke="#3F8CEA" stroke-width="2" class="dot"></circle><circle cx="230.52525800744894" cy="290" r="8.8" fill="none" stroke="#3F8CEA" stroke-width="0.9" opacity="0.45"></circle><text x="230.52525800744894" y="200" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">1956</tspan><tspan fill="#E4DFD3" font-size="13"> 达特茅斯会议</tspan></text></g><line x1="238.96218108437202" y1="393" x2="238.96218108437202" y2="303.4173580773901" stroke="#3F8CEA" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e6" opacity="1"><circle cx="238.96218108437202" cy="290" r="13.6" fill="#3F8CEA" opacity="0.1" pointer-events="none"></circle><circle cx="238.96218108437202" cy="290" r="5.6" fill="#14191E" stroke="#3F8CEA" stroke-width="2" class="dot"></circle><circle cx="238.96218108437202" cy="290" r="8.8" fill="none" stroke="#3F8CEA" stroke-width="0.9" opacity="0.45"></circle><text x="238.96218108437202" y="382" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">1957</tspan><tspan fill="#E4DFD3" font-size="13"> 感知机</tspan></text></g><line x1="485.9952887766796" y1="215" x2="485.9952887766796" y2="269.61638597478" stroke="#22B49B" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e14" opacity="1"><circle cx="485.9952887766796" cy="290" r="13.6" fill="#22B49B" opacity="0.1" pointer-events="none"></circle><circle cx="485.9952887766796" cy="290" r="5.6" fill="#14191E" stroke="#22B49B" stroke-width="2" class="dot"></circle><circle cx="485.9952887766796" cy="290" r="8.8" fill="none" stroke="#22B49B" stroke-width="0.9" opacity="0.45"></circle><text x="485.9952887766796" y="226" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">1986</tspan><tspan fill="#E4DFD3" font-size="13"> 反向传播算法</tspan></text></g><line x1="575.5954118536038" y1="367" x2="575.5954118536038" y2="315.987009448396" stroke="#A9C93C" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e17" opacity="1"><circle cx="575.5954118536038" cy="290" r="13.6" fill="#A9C93C" opacity="0.1" pointer-events="none"></circle><circle cx="575.5954118536038" cy="290" r="5.6" fill="#14191E" stroke="#A9C93C" stroke-width="2" class="dot"></circle><circle cx="575.5954118536038" cy="290" r="8.8" fill="none" stroke="#A9C93C" stroke-width="0.9" opacity="0.45"></circle><text x="575.5954118536038" y="356" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">1997</tspan><tspan fill="#E4DFD3" font-size="13"> 深蓝战胜卡斯帕罗夫</tspan></text></g><line x1="706.3677195459115" y1="215" x2="706.3677195459115" y2="252.07743862271934" stroke="#F09A2E" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e20" opacity="1"><circle cx="706.3677195459115" cy="290" r="13.6" fill="#F09A2E" opacity="0.1" pointer-events="none"></circle><circle cx="706.3677195459115" cy="290" r="5.6" fill="#14191E" stroke="#F09A2E" stroke-width="2" class="dot"></circle><circle cx="706.3677195459115" cy="290" r="8.8" fill="none" stroke="#F09A2E" stroke-width="0.9" opacity="0.45"></circle><text x="706.3677195459115" y="226" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">2012</tspan><tspan fill="#E4DFD3" font-size="13"> AlexNet</tspan></text></g><line x1="734.1251964689882" y1="393" x2="734.1251964689882" y2="331.0883714590094" stroke="#F09A2E" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e23" opacity="1"><circle cx="734.1251964689882" cy="290" r="13.6" fill="#F09A2E" opacity="0.1" pointer-events="none"></circle><circle cx="734.1251964689882" cy="290" r="5.6" fill="#14191E" stroke="#F09A2E" stroke-width="2" class="dot"></circle><circle cx="734.1251964689882" cy="290" r="8.8" fill="none" stroke="#F09A2E" stroke-width="0.9" opacity="0.45"></circle><text x="734.1251964689882" y="382" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">2016</tspan><tspan fill="#E4DFD3" font-size="13"> AlphaGo 战胜李世石</tspan></text></g><line x1="744.671350315142" y1="189" x2="744.671350315142" y2="247.64726559867935" stroke="#F09A2E" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e24" opacity="1"><circle cx="744.671350315142" cy="290" r="13.6" fill="#F09A2E" opacity="0.1" pointer-events="none"></circle><circle cx="744.671350315142" cy="290" r="5.6" fill="#14191E" stroke="#F09A2E" stroke-width="2" class="dot"></circle><circle cx="744.671350315142" cy="290" r="8.8" fill="none" stroke="#F09A2E" stroke-width="0.9" opacity="0.45"></circle><text x="744.671350315142" y="200" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">2017</tspan><tspan fill="#E4DFD3" font-size="13"> Transformer 架构</tspan></text></g><line x1="790.3151041612947" y1="367" x2="790.3151041612947" y2="338.2262822467265" stroke="#EE4E38" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e27" opacity="1"><circle cx="790.3151041612947" cy="290" r="13.6" fill="#EE4E38" opacity="0.1" pointer-events="none"></circle><circle cx="790.3151041612947" cy="290" r="5.6" fill="#14191E" stroke="#EE4E38" stroke-width="2" class="dot"></circle><circle cx="790.3151041612947" cy="290" r="8.8" fill="none" stroke="#EE4E38" stroke-width="0.9" opacity="0.45"></circle><text x="790.3151041612947" y="356" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">2022</tspan><tspan fill="#E4DFD3" font-size="13"> ChatGPT 发布</tspan></text></g><line x1="808.8763349305258" y1="163" x2="808.8763349305258" y2="239.19438221597716" stroke="#EE4E38" stroke-width="0.5" opacity="0.55"></line><g class="node" data-ev="e30" opacity="1"><circle cx="808.8763349305258" cy="290" r="13.6" fill="#EE4E38" opacity="0.1" pointer-events="none"></circle><circle cx="808.8763349305258" cy="290" r="5.6" fill="#14191E" stroke="#EE4E38" stroke-width="2" class="dot"></circle><circle cx="808.8763349305258" cy="290" r="8.8" fill="none" stroke="#EE4E38" stroke-width="0.9" opacity="0.45"></circle><text x="808.8763349305258" y="174" text-anchor="middle" dominant-baseline="middle" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif"><tspan fill="#7A7972" font-size="11.5">2025</tspan><tspan fill="#E4DFD3" font-size="13"> DeepSeek-R1 与开源推理</tspan></text></g><text x="898.0313982344935" y="288" text-anchor="middle" font-size="12" fill="#C9A227" opacity="0.75" font-family="&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif">未来 · 等你书写</text></svg></div>
+</div>
+
+<div class="mm" aria-hidden="false" data-page-node-id="cXa8DWyNc3duaGNT3DGMtI">
+  <div class="mm-track" id="mmTrack" title="拖动窗口平移，点击两侧跳转" data-page-node-id="5StCJ7YqARtMWX4lmCeyJy">
+    <div id="mmBands" data-page-node-id="CCBTqSWGkQormMlnqcsIos"><div class="mm-band" data-from="1943" data-to="1956" style="background: linear-gradient(90deg, rgb(139, 107, 240), rgb(63, 140, 234)); left: 69.0973px; width: 112.283px;" data-page-node-id="UgvDtE4qXaFpvIJSFV1IDW"></div><div class="mm-band" data-from="1956" data-to="1974" style="background: linear-gradient(90deg, rgb(63, 140, 234), rgb(62, 124, 140)); left: 181.381px; width: 155.469px;" data-page-node-id="iTooiFq36zQvtMjSICGzlq"></div><div class="mm-band" data-from="1974" data-to="1980" style="background: linear-gradient(90deg, rgb(62, 124, 140), rgb(34, 180, 155)); left: 336.85px; width: 51.823px;" data-page-node-id="VQ3j4wkuVBrN8CCKkxyAeM"></div><div class="mm-band" data-from="1980" data-to="1987" style="background: linear-gradient(90deg, rgb(34, 180, 155), rgb(78, 122, 70)); left: 388.673px; width: 60.4602px;" data-page-node-id="LPBT8VDaBGFEoob0uRmdzX"></div><div class="mm-band" data-from="1987" data-to="1993" style="background: linear-gradient(90deg, rgb(78, 122, 70), rgb(169, 201, 60)); left: 449.133px; width: 51.823px;" data-page-node-id="xFBMh6TADK97USJJ8uwfqE"></div><div class="mm-band" data-from="1993" data-to="2012" style="background: linear-gradient(90deg, rgb(169, 201, 60), rgb(240, 154, 46)); left: 500.956px; width: 164.106px;" data-page-node-id="w9SFGlZ4DryYQnqTRJdzDA"></div><div class="mm-band" data-from="2012" data-to="2022" style="background: linear-gradient(90deg, rgb(240, 154, 46), rgb(238, 78, 56)); left: 665.062px; width: 86.3717px;" data-page-node-id="Aky7YPko2CHE79uL7FDE0d"></div><div class="mm-band" data-from="2022" data-to="2026.85" style="background: rgb(238, 78, 56); left: 751.434px; width: 41.8903px;" data-page-node-id="ucpSKEVnguM3mSb17xDACA"></div><div class="mm-now" style="left: 793.324px;" data-page-node-id="APxDStamI5vorPLlB4FgFu"></div><div class="mm-band" data-from="1943" data-to="1956" style="background: rgb(139, 107, 240); left: 69.0973px; width: 112.283px;" data-page-node-id="42GM6ZUpduRdfcQwSIAo67"></div><div class="mm-band" data-from="1956" data-to="1974" style="background: rgb(63, 140, 234); left: 181.381px; width: 155.469px;" data-page-node-id="a6LiH7R66kOl2BwxXWmAuq"></div><div class="mm-band" data-from="1974" data-to="1980" style="background: rgb(62, 124, 140); left: 336.85px; width: 51.823px;" data-page-node-id="dAIHBlQjTc0FGUJqN8EkpD"></div><div class="mm-band" data-from="1980" data-to="1987" style="background: rgb(34, 180, 155); left: 388.673px; width: 60.4602px;" data-page-node-id="FWYGsKAwshu4legFAMjk45"></div><div class="mm-band" data-from="1987" data-to="1993" style="background: rgb(78, 122, 70); left: 449.133px; width: 51.823px;" data-page-node-id="wRZyS5gqKhOCglh9d0gDVF"></div><div class="mm-band" data-from="1993" data-to="2012" style="background: rgb(169, 201, 60); left: 500.956px; width: 164.106px;" data-page-node-id="AjdVUHGGMdrjCtFvGAQWgB"></div><div class="mm-band" data-from="2012" data-to="2022" style="background: rgb(240, 154, 46); left: 665.062px; width: 86.3717px;" data-page-node-id="vDmxsF0XGLIZ5eAK2N7jwC"></div><div class="mm-band" data-from="2022" data-to="2026.85" style="background: rgb(238, 78, 56); left: 751.434px; width: 41.8903px;" data-page-node-id="RgBjfv4quQY7vqtDGnj4bP"></div><div class="mm-now" data-page-node-id="7tky048lI9Rxp8aEIQS2iq"></div><div class="mm-band" data-from="1943" data-to="1956" style="background: rgb(139, 107, 240); left: 69.0973px; width: 112.283px;"></div><div class="mm-band" data-from="1956" data-to="1974" style="background: rgb(63, 140, 234); left: 181.381px; width: 155.469px;"></div><div class="mm-band" data-from="1974" data-to="1980" style="background: rgb(62, 124, 140); left: 336.85px; width: 51.823px;"></div><div class="mm-band" data-from="1980" data-to="1987" style="background: rgb(34, 180, 155); left: 388.673px; width: 60.4602px;"></div><div class="mm-band" data-from="1987" data-to="1993" style="background: rgb(78, 122, 70); left: 449.133px; width: 51.823px;"></div><div class="mm-band" data-from="1993" data-to="2012" style="background: rgb(169, 201, 60); left: 500.956px; width: 164.106px;"></div><div class="mm-band" data-from="2012" data-to="2022" style="background: rgb(240, 154, 46); left: 665.062px; width: 86.3717px;"></div><div class="mm-band" data-from="2022" data-to="2026.85" style="background: rgb(238, 78, 56); left: 751.434px; width: 41.8903px;"></div><div class="mm-now"></div></div>
+    <div class="mm-win" id="mmWin" data-page-node-id="oDxzBTf1dT94jEX3gv8Er2" style="left: 9.07908px; width: 935.693px;"></div>
+  </div>
+</div>
+
+<div class="legend" data-page-node-id="qv1fY25bZ2VKIckkf3t3HU">
+  <span data-page-node-id="EB94K1TaG1RGKCdHDyy21J"><b data-page-node-id="8cb9khCEeEfbsVXMMoGksJ">怎么读：</b>河带厚度 = 该时期事件密度与技术影响力，越靠右越厚</span>
+  <span data-page-node-id="4c7imugUY4hpvpZLIrjsA4"><b data-page-node-id="COd2dJYlE3SoQ4M8VW2HUn">怎么动：</b>滚轮 / 双指缩放 / 拖拽平移 / 点节点·关键词·年代色带</span>
+  <span data-page-node-id="bcr0CBejkGXvKaZqsWjOWn"><b data-page-node-id="FFsozVsZ22FM1lVfsxK1ju">未来区：</b>2026 之后是虚线，你可以把自己的预测写上去（保存在本机浏览器）</span>
+</div>
+
+<div class="credit" id="credit" data-page-node-id="BKe1haUZw6jMI6ny9fpHmr" style="white-space: pre-wrap;">© 2026 《AI 发展史 · 时间之河》 · 原创设计，转载请注明出处 · AESCOM</div>
+
+<div class="panel-clip" data-page-node-id="4FL8YlT22UYDGtjW28GhB2">
+<aside class="panel" id="panel" aria-hidden="true" data-page-node-id="XAUk9PtWfVUXXF2VdDCyyO">
+  <button class="p-close" id="pClose" aria-label="关闭" data-page-node-id="zx5GmWHFEDK5zBamwavx5a">✕</button>
+  <div class="panel-inner" id="panelBody" data-page-node-id="Dut17zTUWbfnJx1o3BpDaf"></div>
+</aside>
+</div>
+
+<div class="modal" id="modal" data-page-node-id="qZVCjAE0hDj78zKDjppgrC">
+  <div class="modal-card" data-page-node-id="0UeRKgezX86FdqThcQUOEH">
+    <h3 id="mTitle" data-page-node-id="fWCCwQcErswzMDVe9hnNAh">添加一条未来预测</h3>
+    <p class="hint2" data-page-node-id="cZc8FCNFy64NJ4QpIvVlOM">写在 2027—2035 之间。它会以虚线节点出现在时间轴的未来区，只保存在你本机浏览器里。</p>
+    <div class="field" data-page-node-id="YjBkMm0BB9DWSaB8fEBuLk"><label data-page-node-id="cNnxBwoGrr6dHWnxGTG9ZA">年份</label><input id="fYear" type="number" min="2027" max="2035" step="1" value="2028" data-page-node-id="mks1Dq9F39867SiiHxee86"></div>
+    <div class="field" data-page-node-id="VSFMxRzL85qvWsLZYkmJ0r"><label data-page-node-id="1soaT2pfo07XkfiM41WlEH">预测标题（20 字内）</label><input id="fTitle" maxlength="20" placeholder="例如：AI 助教成为课堂标配" data-page-node-id="RuEZ1lCeVG4IPiPYtYnQK4"></div>
+    <div class="field" data-page-node-id="Uty6fQ9njFLvDeybEALmqs"><label data-page-node-id="FDL3kRbRILcrbA1ybins3b">你想说的话（可选）</label><textarea id="fNote" rows="3" maxlength="120" placeholder="为什么这样判断？"></textarea></div>
+    <div class="modal-actions" data-page-node-id="sX0QzlrnYTmuPmdOeWh4S5">
+      <button class="btn" id="mCancel" data-page-node-id="kHMjVMYnJdMLsP38TCkmn7">取消</button>
+      <button class="btn primary" id="mSave" data-page-node-id="yrKPCUshZr4B7L11dz8ZvH">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const NS = "http://www.w3.org/2000/svg";
+const H = 520, YC = 290;
+let PADL = 58, PADR = 56;
+const ABOVE = [226, 200, 174, 148];
+const BELOW = [356, 382, 408, 434];
+const AXIS_Y = 478;
+const NOW_YEAR = 2026.85;
+const FUT_KEY = "qz_ai_timeline_future_v1";
+const FONT = '"PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+
+const THEMES = {
+  night:{
+    cls:"night", btn:"☾ 切换宣纸版",
+    bg:"#14191E", ink:"#E4DFD3", ink2:"#A8A69C", ink3:"#7A7972",
+    accent:"#C9A227", accent2:"#E2C169", axis:"#333B43", tick:"#3C454E",
+    riverStroke:"rgba(228,223,211,0.16)", soft:"rgba(201,162,39,0.10)",
+    tint:"0.062", strip:"0.9", sheenHi:"0.20", sheenLo:"0.22",
+    cat:{"技术":"#3F8CEA","思想":"#8B6BF0","产业":"#22B49B","里程碑":"#EE4E38","应用":"#EFA82F"},
+    era:{a1:"#8B6BF0",a2:"#3F8CEA",a3:"#3E7C8C",a4:"#22B49B",a5:"#4E7A46",a6:"#A9C93C",a7:"#F09A2E",a8:"#EE4E38"},
+    eraLabel:{a3:"#7FC0D2",a5:"#A3BC6B"}
+  },
+  day:{
+    cls:"day", btn:"◑ 切换夜航版",
+    bg:"#FFFFFF", ink:"#24231F", ink2:"#6E6A60", ink3:"#9A958A",
+    accent:"#C0512C", accent2:"#A8452A", axis:"#DCD6C8", tick:"#CFC8B8",
+    riverStroke:"rgba(36,35,31,0.18)", soft:"rgba(192,81,44,0.10)",
+    tint:"0.05", strip:"0.9", sheenHi:"0.32", sheenLo:"0.12",
+    cat:{"技术":"#1A63B0","思想":"#5A3FC0","产业":"#0E7F6A","里程碑":"#B02E1E","应用":"#A0600A"},
+    era:{a1:"#5A3FC0",a2:"#1A63B0",a3:"#3A6672",a4:"#0E7F6A",a5:"#3F5A2A",a6:"#6D8A0E",a7:"#B06008",a8:"#B02E1E"},
+    eraLabel:{a3:"#3A6672",a5:"#3F5A2A"}
+  }
+};
+let THEME = "night";
+let C = THEMES.night;
+let CAT_COLOR = THEMES.night.cat;
+
+function setTheme(t){
+  THEME = THEMES[t] ? t : "night";
+  C = THEMES[THEME];
+  CAT_COLOR = C.cat;
+  ERAS.forEach(function(a){
+    a.color = C.era[a.id];
+    a.label = C.eraLabel[a.id] || null;
+  });
+  document.body.classList.toggle("day", THEME === "day");
+  document.body.classList.toggle("night", THEME === "night");
+  const btn = document.getElementById("themeBtn");
+  if(btn) btn.textContent = C.btn;
+  mmSyncTheme();
+  try{ localStorage.setItem("qz_ai_timeline_theme", THEME); }catch(e){}
+}
+
+const ERAS = [
+  {id:"a1", from:1943, to:1956, short:"萌芽", name:"萌芽期 · 思想的种子", color:"#8B6BF0",
+   intro:["二战期间，控制论、信息论与第一代计算机同时诞生。麦卡洛克与皮茨把神经元写成逻辑函数，图灵追问“机器能思考吗”，香农在论文里写下会下棋的程序。","这十三年还没有“人工智能”这个词，但所有关键问题都被提出来了：智能能不能计算？学习能不能自动化？"],
+   tags:["图灵测试","连接主义"]},
+  {id:"a2", from:1956, to:1974, short:"黄金年代", name:"黄金年代 · 符号主义", color:"#3F8CEA",
+   intro:["达特茅斯会议之后，AI 成为一门学科。研究者相信“智能 = 符号操作”，只要把知识写成规则，机器就能推理。LISP、感知机、ELIZA 相继出现，政府与军方经费充足。","但规则写不完常识，算力也远远不够。承诺越大，落差越大。"],
+   tags:["达特茅斯会议","符号主义"]},
+  {id:"a3", from:1974, to:1980, short:"第一次寒冬", name:"第一次 AI 寒冬", color:"#3E7C8C", label:"#7FC0D2",
+   intro:["1973 年莱特希尔报告直言 AI 未能兑现承诺，英国大幅削减经费，美国 DARPA 也收紧资助。机器翻译、通用问题求解器等项目的失败被反复引用。","寒冬不是技术停止，而是钱和注意力撤走了。研究者学会一件重要的事：别把话说得太满。"],
+   tags:["第一次AI寒冬"]},
+  {id:"a4", from:1980, to:1987, short:"专家系统", name:"专家系统 · 商业热潮", color:"#22B49B",
+   intro:["企业发现“把老师傅的经验写成规则”能赚钱：XCON 每年为 DEC 省下数千万美元，专家系统公司股价飞涨，日本启动第五代计算机国家计划。","可知识获取成了死结——每条规则都要人手工录入，系统不会自己学习，维护成本很快压垮了商业模式。"],
+   tags:["专家系统","符号主义"]},
+  {id:"a5", from:1987, to:1993, short:"第二次寒冬", name:"第二次 AI 寒冬", color:"#4E7A46", label:"#A3BC6B",
+   intro:["1987 年 LISP 专用机市场崩溃，硬件被廉价工作站取代，专家系统维护成本失控，整条“符号 AI”产业链迅速瓦解。","但这一次寒冬里，另一条路线在悄悄积蓄：用统计方法从数据里找规律，而不是靠人写规则。"],
+   tags:["第二次AI寒冬"]},
+  {id:"a6", from:1993, to:2012, short:"统计学习", name:"统计学习 · 从规则到数据", color:"#A9C93C",
+   intro:["互联网带来海量数据，机器学习取代手工规则：SVM、决策树、贝叶斯网络在搜索、推荐、风控里默默工作。1997 年深蓝战胜卡斯帕罗夫，公众重新抬头看 AI。","2006 年的深度信念网络与 2009 年的 ImageNet，为下一场爆发备好了算法与数据。"],
+   tags:["机器学习","深度学习"]},
+  {id:"a7", from:2012, to:2022, short:"深度学习", name:"深度学习 · 第三次浪潮", color:"#F09A2E",
+   intro:["AlexNet 在 ImageNet 上碾压传统方法，GPU、大数据、深度网络三要素共振。随后 AlphaGo 攻下围棋，Transformer 重塑架构，参数从百万级涨到千亿级。","这十年 AI 从“识别”走向“生成”，从论文走进产品。"],
+   tags:["深度学习","Transformer"]},
+  {id:"a8", from:2022, to:2026.85, short:"生成式 AI", name:"生成式 AI · 大模型时代", color:"#EE4E38",
+   intro:["ChatGPT 让大模型成为大众产品，两个月用户破亿。此后多模态、推理模型、开源浪潮、智能体接连登场，迭代节奏从“每年”压到“每季度”。","算力、数据、资本的规模前所未有，AI 第一次成为基础设施级的通用技术。"],
+   tags:["生成式AI","大模型"]}
+];
+
+const EVENTS = [
+ {id:"e1", y:1943.5, lvl:1, cat:"技术", title:"人工神经元模型",
+  detail:"麦卡洛克与皮茨用数学逻辑描述神经元：输入加权求和，超过阈值就“放电”。这个极简模型第一次证明“思维可以用计算实现”，成为连接主义（神经网络）的思想起点。",
+  why:"把大脑神经元写成了可计算的数学形式。", tags:["连接主义"]},
+ {id:"e2", y:1950.3, lvl:1, cat:"思想", title:"图灵测试",
+  detail:"图灵在《计算机器与智能》中提出：如果人隔着屏幕对话分不清对方是人还是机器，就可以认为机器具有智能。他把“智能”从哲学争论变成了可操作的实验。",
+  why:"给“机器能思考吗”提供了一个可检验的标准。", tags:["图灵测试","思想"]},
+ {id:"e3", y:1951.6, lvl:3, cat:"技术", title:"SNARC 学习机",
+  detail:"明斯基与埃德蒙兹用 3000 个真空管搭出神经网络计算机，模拟老鼠走迷宫。算力只有今天的亿万分之一，却证明了“机器可以从经验中调整连接权重”。",
+  why:"用硬件第一次跑通了“学习”这件事。", tags:["连接主义"]},
+ {id:"e4", y:1952.5, lvl:3, cat:"技术", title:"塞缪尔跳棋程序",
+  detail:"IBM 的塞缪尔写出能通过自我对弈提升棋力的跳棋程序，并提出“机器学习”一词。程序会记住输掉的局面，下次避开。",
+  why:"“机器学习”概念第一次落地，也是自博弈的远祖。", tags:["强化学习"]},
+ {id:"e5", y:1956.5, lvl:1, cat:"里程碑", title:"达特茅斯会议",
+  detail:"麦卡锡、明斯基、香农等十人在达特茅斯学院开了一场为期两个月的研讨会，首次使用“Artificial Intelligence”一词，并乐观预测“一代人之内机器就能做人能做的一切”。",
+  why:"AI 作为一门学科正式诞生。", tags:["达特茅斯会议","符号主义"]},
+ {id:"e6", y:1957.5, lvl:1, cat:"技术", title:"感知机",
+  detail:"罗森布拉特提出感知机：一层可训练权重的神经元，能学会区分简单图形。它被媒体称为“会学习的电子大脑”，也埋下了此后三十年符号派与连接派之争。",
+  why:"第一个能真正“训练”出来的神经网络。", tags:["连接主义"]},
+ {id:"e7", y:1958.9, lvl:2, cat:"技术", title:"LISP 语言",
+  detail:"麦卡锡设计 LISP，用“表”和“递归”表达符号与规则，成为此后三十年 AI 研究的通用语言，直到今天仍是符号 AI 与自动推理的重要工具。",
+  why:"给“符号操作”配上了最合身的语言。", tags:["符号主义"]},
+ {id:"e8", y:1966.1, lvl:2, cat:"应用", title:"ELIZA 聊天程序",
+  detail:"魏泽鲍姆写了 200 行代码的“心理治疗师”，靠模式匹配把用户的话改写成反问。人们却对它倾诉心事，甚至相信它“懂自己”——“ELIZA 效应”由此得名。",
+  why:"最早的对话式 AI，也是“拟人化错觉”的第一课。", tags:["对话"]},
+ {id:"e9", y:1969.3, lvl:2, cat:"思想", title:"《感知机》之限",
+  detail:"明斯基与帕波特用数学证明单层感知机连“异或”都无法表达。神经网络的热情被浇灭近二十年，符号主义与专家系统成为主流。",
+  why:"神经网络第一次跌入低谷。", tags:["连接主义","符号主义"]},
+ {id:"e10", y:1972.2, lvl:3, cat:"技术", title:"SHRDLU 积木世界",
+  detail:"温诺格拉德做出能在虚拟积木世界里听懂自然语言指令并执行动作的程序，还能回答“你为什么要拿起它”这类问题，被视为符号 AI 的巅峰演示。",
+  why:"“理解语言”曾被以为只是规则问题。", tags:["符号主义"]},
+ {id:"e11", y:1973.4, lvl:2, cat:"产业", title:"莱特希尔报告",
+  detail:"英国政府委托的评估报告直言 AI 进展远不如承诺，建议只保留少数大学继续研究。这份报告成为各国削减经费的依据，寒冬正式到来。",
+  why:"一份报告，冻住了整个领域的经费。", tags:["第一次AI寒冬"]},
+ {id:"e12", y:1976.6, lvl:2, cat:"技术", title:"MYCIN 专家系统",
+  detail:"斯坦福的 MYCIN 用约 600 条规则诊断血液感染，准确率超过部分初级医生。它证明了“把专家知识写成规则”的价值，也暴露了规则维护的沉重成本。",
+  why:"专家系统的技术原型，也是它天花板的预告。", tags:["专家系统","符号主义"]},
+ {id:"e13", y:1980.5, lvl:2, cat:"产业", title:"XCON 与专家系统热",
+  detail:"DEC 的 XCON 为电脑配置零件，每年省下数千万美元。企业开始抢购专家系统，AI 公司股价飞涨，日本更启动“第五代计算机”国家计划。",
+  why:"第一次 AI 商业化浪潮。", tags:["专家系统","符号主义"]},
+ {id:"e14", y:1986.78, lvl:1, cat:"技术", title:"反向传播算法",
+  detail:"鲁梅尔哈特、辛顿、威廉姆斯系统阐述了用链式法则把误差逐层回传、调整权重的训练方法。多层神经网络终于有了可行的学习算法。",
+  why:"深度学习的地基——只是等了二十多年才等到算力。", tags:["连接主义","反向传播"]},
+ {id:"e15", y:1988.4, lvl:3, cat:"技术", title:"贝叶斯网络",
+  detail:"朱迪亚·珀尔提出用图结构表达不确定的因果关系，让机器在信息不全时也能做概率推理，成为此后推荐、诊断、风控系统的常用工具。",
+  why:"让机器学会“在不确定中推理”。", tags:["机器学习","概率"]},
+ {id:"e16", y:1995.6, lvl:3, cat:"技术", title:"支持向量机",
+  detail:"统计学习理论成熟，SVM 用“最大间隔”在高维空间划分类别，小样本上表现优异，此后十余年都是机器学习比赛里的常胜方法。",
+  why:"AI 的重心从“写规则”转向“从数据中拟合”。", tags:["机器学习"]},
+ {id:"e17", y:1997.4, lvl:1, cat:"里程碑", title:"深蓝战胜卡斯帕罗夫",
+  detail:"IBM 深蓝以 3.5:2.5 击败国际象棋世界冠军。它靠每秒两亿步的暴力搜索与人工调校的评估函数取胜，不是“学习”，却让全世界第一次感到机器逼近人类智力。",
+  why:"专用智能的巅峰，也是通用智能的反衬。", tags:["博弈"]},
+ {id:"e18", y:2006.7, lvl:2, cat:"技术", title:"深度信念网络",
+  detail:"辛顿提出逐层预训练的深度网络，让深层模型第一次能被有效训练，“Deep Learning”一词开始流行。同年李飞飞开始构建 ImageNet。",
+  why:"深度学习复兴的起点。", tags:["深度学习","连接主义"]},
+ {id:"e19", y:2009.6, lvl:2, cat:"技术", title:"ImageNet 数据集",
+  detail:"李飞飞团队发布千万级带标注图像库，并举办识别竞赛。数据、算力、算法三要素里的“数据”补齐，为三年后的爆发备好燃料。",
+  why:"没有大规模标注数据，就没有 AlexNet。", tags:["深度学习","数据"]},
+ {id:"e20", y:2012.9, lvl:1, cat:"里程碑", title:"AlexNet",
+  detail:"辛顿团队的 AlexNet 在 ImageNet 竞赛中把错误率从 26% 降到 15.3%，用两块 GPU 训练的深度卷积网络碾压所有手工特征方法。此后十年，深度学习席卷每一个领域。",
+  why:"AI 第三次浪潮真正的引爆点。", tags:["深度学习","GPU"]},
+ {id:"e21", y:2014.45, lvl:2, cat:"技术", title:"生成对抗网络 GAN",
+  detail:"古德费洛提出让“生成器”与“判别器”互相对抗，机器第一次能凭空画出逼真的图像，也为后来的 AI 绘画埋下种子。",
+  why:"“生成”成为 AI 的新关键词。", tags:["生成式AI"]},
+ {id:"e22", y:2015.9, lvl:3, cat:"技术", title:"ResNet 残差网络",
+  detail:"何恺明等用“跳连接”解决深层网络的退化问题，把网络做到 152 层并拿下 ImageNet 冠军，残差结构成为几乎所有现代网络的基础部件。",
+  why:"让网络可以无限加深的关键一招。", tags:["深度学习"]},
+ {id:"e23", y:2016.19, lvl:1, cat:"里程碑", title:"AlphaGo 战胜李世石",
+  detail:"DeepMind 的 AlphaGo 以 4:1 击败围棋世界冠军李世石。深度神经网络评估局面，蒙特卡洛树搜索寻找落点，强化学习自我对弈提升——三种技术在这里合流。",
+  why:"人类最后一个“智力堡垒”被攻破。", tags:["强化学习","深度学习"]},
+ {id:"e24", y:2017.44, lvl:1, cat:"里程碑", title:"Transformer 架构",
+  detail:"谷歌八位作者发表《Attention Is All You Need》，用“自注意力”取代循环结构：训练可并行，长距依赖可建模。它成为今天所有大模型的共同底座。",
+  why:"大模型时代的发动机。", tags:["Transformer","大模型"]},
+ {id:"e25", y:2018.8, lvl:2, cat:"技术", title:"BERT 与 GPT-1",
+  detail:"谷歌 BERT 用双向掩码预训练刷新 11 项纪录，OpenAI 的 GPT 走“生成式预训练”路线。“预训练 + 微调”成为新范式，模型开始越大越强。",
+  why:"“预训练”范式确立，规模定律浮出水面。", tags:["大模型","预训练"]},
+ {id:"e26", y:2020.45, lvl:2, cat:"里程碑", title:"GPT-3 与 AlphaFold2",
+  detail:"GPT-3 以 1750 亿参数展现少样本学习能力，“规模定律”被广泛接受；AlphaFold2 在蛋白质结构预测上达到实验精度，AI 开始直接产出科学发现。",
+  why:"一条通向通用，一条通向科学。", tags:["大模型","科学"]},
+ {id:"e27", y:2022.85, lvl:1, cat:"里程碑", title:"ChatGPT 发布",
+  detail:"基于 GPT-3.5 加人类反馈强化学习（RLHF）的对话产品上线，两个月用户破亿。同年 Stable Diffusion 让 AI 绘画进入大众，生成式 AI 全面出圈。",
+  why:"AI 从实验室走进普通人的日常。", tags:["生成式AI","大模型","对话"]},
+ {id:"e28", y:2023.18, lvl:2, cat:"里程碑", title:"GPT-4 与开源浪潮",
+  detail:"GPT-4 支持图像输入，多项专业考试达到人类前列；Meta 开源 Llama 2，中国出现“百模大战”，模型能力与生态同时扩散。",
+  why:"能力竞争之外，多了一条生态竞争线。", tags:["大模型","开源"]},
+ {id:"e29", y:2024.08, lvl:2, cat:"技术", title:"Sora 与推理模型",
+  detail:"OpenAI 展示文生视频模型 Sora，视频生成跨过“可用”门槛；同年 o1 系列把“先思考再回答”的推理链引入大模型，算力消耗从训练转向推理时计算。",
+  why:"生成进入视频，推理成为新的竞赛维度。", tags:["生成式AI","推理"]},
+ {id:"e30", y:2025.05, lvl:1, cat:"里程碑", title:"DeepSeek-R1 与开源推理",
+  detail:"深度求索开源推理模型 R1，用强化学习激发长链思考，性能逼近顶级闭源模型而成本低一个量级，全球重新评估“堆算力”这条路；同年 GPT-5 把推理、工具调用与多模态收进一个统一模型。",
+  why:"推理能力平民化，开源模型追到前沿。", tags:["大模型","开源","推理"]},
+ {id:"e31", y:2026.45, lvl:2, cat:"技术", title:"智能体与具身智能",
+  detail:"模型竞争转向“会不会做事”：能自主规划、调用工具、连续完成任务的智能体（Agent）成为产品主形态；人形机器人与世界模型让 AI 从屏幕走进物理世界。",
+  why:"从“回答问题”到“完成任务”。", tags:["智能体","具身智能"]}
+];
+
+const CHIPS = [
+  {label:"达特茅斯会议", type:"tag"},
+  {label:"图灵测试", type:"tag"},
+  {label:"第一次AI寒冬", type:"era", id:"a3"},
+  {label:"第二次AI寒冬", type:"era", id:"a5"},
+  {label:"符号主义", type:"tag"},
+  {label:"连接主义", type:"tag"},
+  {label:"反向传播", type:"tag"},
+  {label:"深度学习", type:"tag"},
+  {label:"Transformer", type:"tag"},
+  {label:"大模型", type:"tag"},
+  {label:"生成式AI", type:"tag"},
+  {label:"强化学习", type:"tag"},
+  {label:"开源", type:"tag"},
+  {label:"智能体", type:"tag"}
+];
+
+const state = {start:1938, end:2032, step:10, focus:null, drag:null};
+const svg = document.getElementById("chart");
+const wrap = document.getElementById("chartWrap");
+const panel = document.getElementById("panel");
+const panelBody = document.getElementById("panelBody");
+const zoomEl = document.getElementById("zoom");
+const spanTxt = document.getElementById("spanTxt");
+const meas = document.createElement("canvas").getContext("2d");
+const mmTrack = document.getElementById("mmTrack");
+const mmWin = document.getElementById("mmWin");
+const mmBands = document.getElementById("mmBands");
+const DML = 1935, DMR = 2048;
+let mmEls = [];
+(function(){
+  ERAS.forEach(function(a){
+    const b = document.createElement("div");
+    b.className = "mm-band";
+    b.style.background = a.color;
+    b.dataset.from = a.from; b.dataset.to = a.to;
+    mmBands.appendChild(b);
+  });
+  const now = document.createElement("div");
+  now.className = "mm-now";
+  mmBands.appendChild(now);
+  mmEls = Array.prototype.slice.call(mmBands.querySelectorAll(".mm-band"));
+})();
+function mmUpdate(){
+  const tw = mmTrack.clientWidth;
+  if(!tw) return;
+  const px = function(y){ return (y - DML) / (DMR - DML) * tw; };
+  mmEls.forEach(function(b){
+    const f = Number(b.dataset.from), t2 = Number(b.dataset.to);
+    b.style.left = px(f) + "px";
+    b.style.width = Math.max(0, px(t2) - px(f)) + "px";
+  });
+  mmBands.querySelector(".mm-now").style.left = px(NOW_YEAR) + "px";
+  mmWin.style.left = clamp(px(state.start), 0, tw) + "px";
+  mmWin.style.width = Math.max(6, px(state.end) - px(state.start)) + "px";
+}
+function mmSyncTheme(){
+  mmEls.forEach(function(b, i){
+    const a = ERAS[i];
+    if(!a) return;
+    const n = ERAS[i + 1];
+    b.style.background = n
+      ? "linear-gradient(90deg," + a.color + "," + n.color + ")"
+      : a.color;
+  });
+}
+
+function el(tag, attrs, kids){
+  const n = document.createElementNS(NS, tag);
+  if(attrs) for(const k in attrs){ if(attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]); }
+  if(kids) kids.forEach(function(c){ n.appendChild(c); });
+  return n;
+}
+const measCache = new Map();
+function measure(str, size, weight){
+  const k = str + "|" + size + "|" + (weight || 400);
+  let v = measCache.get(k);
+  if(v === undefined){
+    meas.font = (weight || 400) + " " + size + "px " + FONT;
+    v = meas.measureText(str).width;
+    measCache.set(k, v);
+  }
+  return v;
+}
+function yearOf(y){ return Math.floor(y + 0.0001); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function eraOf(y){
+  for(let i = 0; i < ERAS.length; i++){
+    if(y >= ERAS[i].from && y < ERAS[i].to) return ERAS[i];
+  }
+  return ERAS[ERAS.length - 1];
+}
+function thick(y){
+  if(y > NOW_YEAR) return 48;
+  const t = clamp((y - 1943) / (NOW_YEAR - 1943), 0, 1);
+  return 8 + 40 * Math.pow(t, 2.6);
+}
+
+let W = 1200;
+function x(year){ return PADL + (year - state.start) / (state.end - state.start) * (W - PADL - PADR); }
+
+function loadFuture(){
+  try{ const raw = localStorage.getItem(FUT_KEY); return raw ? JSON.parse(raw) : []; }
+  catch(e){ return []; }
+}
+function saveFuture(list){
+  try{ localStorage.setItem(FUT_KEY, JSON.stringify(list)); }catch(e){}
+}
+let future = loadFuture();
+
+function focusMatches(ev){
+  if(!state.focus) return true;
+  if(state.focus.type === "tag") return ev.tags.indexOf(state.focus.value) >= 0;
+  if(state.focus.type === "era"){
+    const era = ERAS.filter(function(a){ return a.id === state.focus.value; })[0];
+    return era && ev.y >= era.from && ev.y < era.to;
+  }
+  return true;
+}
+
+function render(){
+  W = Math.max(300, wrap.clientWidth || 1200);
+  PADL = W < 640 ? 26 : 58;
+  PADR = W < 640 ? 26 : 56;
+  const plotL = PADL, plotR = W - PADR, plotW = plotR - plotL;
+  const span = state.end - state.start;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const defs = el("defs");
+  const svgMeta = el("desc");
+  svgMeta.textContent = COPYRIGHT;
+  defs.appendChild(svgMeta);
+  const pctOf = function(X){ return clamp((X - plotL) / plotW, 0, 1) * 100; };
+
+  /* 光谱河带：每段从自身波长渐变到下一段的波长，接缝两侧同色，
+     因此整条河在任意缩放下都是连续光谱，没有硬边，也不需要额外过渡带。 */
+  const grad = el("linearGradient", {id:"riverGrad", gradientUnits:"userSpaceOnUse", x1:plotL, y1:0, x2:plotR, y2:0});
+  ERAS.forEach(function(a, i){
+    const next = ERAS[i + 1];
+    const o1 = pctOf(x(a.from)), o2 = pctOf(x(a.to));
+    if(o2 <= o1) return;
+    grad.appendChild(el("stop", {offset:o1.toFixed(3) + "%", "stop-color":a.color, "stop-opacity":"0.96"}));
+    grad.appendChild(el("stop", {offset:o2.toFixed(3) + "%", "stop-color":(next ? next.color : a.color), "stop-opacity":"0.96"}));
+  });
+  defs.appendChild(grad);
+
+  const sheen = el("linearGradient", {id:"riverSheen", gradientUnits:"userSpaceOnUse", x1:0, y1:YC - 54, x2:0, y2:YC + 54});
+  sheen.appendChild(el("stop", {offset:"0%", "stop-color":"#FFFFFF", "stop-opacity":"0"}));
+  sheen.appendChild(el("stop", {offset:"20%", "stop-color":"#FFFFFF", "stop-opacity":C.sheenHi}));
+  sheen.appendChild(el("stop", {offset:"50%", "stop-color":"#FFFFFF", "stop-opacity":"0"}));
+  sheen.appendChild(el("stop", {offset:"80%", "stop-color":"#000000", "stop-opacity":C.sheenLo}));
+  sheen.appendChild(el("stop", {offset:"100%", "stop-color":"#000000", "stop-opacity":"0"}));
+  defs.appendChild(sheen);
+
+  const axisG = el("linearGradient", {id:"axisGrad", gradientUnits:"userSpaceOnUse", x1:plotL, y1:0, x2:plotR, y2:0});
+  axisG.appendChild(el("stop", {offset:"0%", "stop-color":C.axis, "stop-opacity":"0.12"}));
+  axisG.appendChild(el("stop", {offset:"10%", "stop-color":C.axis, "stop-opacity":"1"}));
+  axisG.appendChild(el("stop", {offset:"90%", "stop-color":C.axis, "stop-opacity":"1"}));
+  axisG.appendChild(el("stop", {offset:"100%", "stop-color":C.axis, "stop-opacity":"0.12"}));
+  defs.appendChild(axisG);
+  svg.appendChild(defs);
+
+  svg.appendChild(el("rect", {x:0, y:0, width:W, height:H, fill:C.bg}));
+
+  ERAS.forEach(function(a){
+    const x1 = Math.max(plotL, x(a.from));
+    const x2 = Math.min(plotR, x(a.to));
+    if(x2 <= x1) return;
+    const strip = el("rect", {x:x1, y:54, width:Math.max(0, x2 - x1), height:18, fill:"url(#riverGrad)", opacity:C.strip, class:"eraBand", "data-era":a.id});
+    svg.appendChild(strip);
+    if(x2 - x1 > 52){
+      const t = el("text", {x:(x1 + x2) / 2, y:44, "text-anchor":"middle", "font-size":11.5, fill:(a.label || a.color), "font-family":FONT});
+      t.textContent = a.short;
+      svg.appendChild(t);
+    }
+  });
+  svg.appendChild(el("rect", {x:plotL, y:54, width:plotW, height:H - 110, fill:"url(#riverGrad)", opacity:C.tint, "pointer-events":"none"}));
+
+  const xNow = Math.min(plotR, x(NOW_YEAR));
+
+  const topPts = [], botPts = [];
+  for(let px = plotL; px <= xNow; px += 3){
+    const yr = state.start + (px - plotL) / plotW * span;
+    const th = thick(yr);
+    topPts.push(px.toFixed(1) + "," + (YC - th).toFixed(1));
+    botPts.push(px.toFixed(1) + "," + (YC + th).toFixed(1));
+  }
+  if(topPts.length){
+    const d = "M" + topPts.join(" L") + " L" + botPts.reverse().join(" L") + " Z";
+    svg.appendChild(el("path", {d:d, fill:"url(#riverGrad)", stroke:C.riverStroke, "stroke-width":"0.8"}));
+    svg.appendChild(el("path", {d:d, fill:"url(#riverSheen)", stroke:"none", "pointer-events":"none"}));
+  }
+  if(xNow < plotR - 4){
+    const th = 48;
+    svg.appendChild(el("path", {
+      d:"M" + xNow + "," + (YC - th) + " L" + plotR + "," + (YC - th) + " L" + plotR + "," + (YC + th) + " L" + xNow + "," + (YC + th),
+      fill:C.soft, stroke:"none"
+    }));
+    svg.appendChild(el("path", {
+      d:"M" + xNow + "," + (YC - th) + " L" + plotR + "," + (YC - th) + " M" + xNow + "," + (YC + th) + " L" + plotR + "," + (YC + th),
+      fill:"none", stroke:C.accent, "stroke-width":"1", "stroke-dasharray":"5 5", opacity:"0.55"
+    }));
+  }
+
+  if(x(NOW_YEAR) < plotR){
+    svg.appendChild(el("rect", {x:x(NOW_YEAR), y:72, width:plotR - x(NOW_YEAR), height:AXIS_Y - 72, fill:C.accent, opacity:"0.05"}));
+    svg.appendChild(el("line", {x1:x(NOW_YEAR), y1:72, x2:x(NOW_YEAR), y2:AXIS_Y, stroke:C.accent, "stroke-width":1, "stroke-dasharray":"4 4", opacity:"0.65"}));
+    const nearRight = x(NOW_YEAR) > plotR - 110;
+    const lbl = el("text", {
+      x: nearRight ? x(NOW_YEAR) - 8 : x(NOW_YEAR) + 8, y:88,
+      "text-anchor": nearRight ? "end" : "start",
+      "font-size":11.5, fill:C.accent, "font-family":FONT
+    });
+    lbl.textContent = "现在 · 2026";
+    svg.appendChild(lbl);
+  }
+
+  for(let gy = Math.ceil(state.start / 10) * 10; gy <= state.end; gy += 10){
+    const gx = x(gy);
+    if(gx < plotL || gx > plotR) continue;
+    svg.appendChild(el("line", {x1:gx, y1:78, x2:gx, y2:AXIS_Y, stroke:C.axis, "stroke-width":"0.5", "stroke-dasharray":"1 7", opacity:"0.3"}));
+  }
+  svg.appendChild(el("line", {x1:plotL, y1:AXIS_Y, x2:plotR, y2:AXIS_Y, stroke:"url(#axisGrad)", "stroke-width":1}));
+  const monthZone = span <= 6;
+  let step = state.step;
+  if(monthZone){ step = 1; }
+  else if(span / step < 2){
+    const opts = [1, 2, 5, 10].filter(function(o){ return o < step && span / o >= 2; });
+    step = opts.length ? opts[opts.length - 1] : 1;
+  }
+  const firstTick = Math.ceil(state.start / step) * step;
+  const yearLblY = (monthZone && span <= 3) ? AXIS_Y + 34 : AXIS_Y + 18;
+  for(let yr = firstTick; yr <= state.end; yr += step){
+    const tx = x(yr);
+    if(tx < plotL - 1 || tx > plotR + 1) continue;
+    svg.appendChild(el("line", {x1:tx, y1:AXIS_Y, x2:tx, y2:AXIS_Y - 6, stroke:C.tick, "stroke-width":1}));
+    const t = el("text", {x:tx, y:yearLblY, "text-anchor":"middle", "font-size":11.5, fill:C.ink3, "font-family":FONT, "letter-spacing":"0.04em"});
+    t.textContent = yr;
+    svg.appendChild(t);
+  }
+  if(monthZone){
+    const showMonthLbl = span <= 3;
+    const m0 = Math.floor(state.start) - 1, m1 = Math.ceil(state.end) + 1;
+    for(let yy = m0; yy <= m1; yy++){
+      for(let m = 1; m <= 11; m++){
+        const my = yy + m / 12;
+        const tx = x(my);
+        if(tx < plotL || tx > plotR) continue;
+        svg.appendChild(el("line", {x1:tx, y1:AXIS_Y, x2:tx, y2:AXIS_Y - 3.5, stroke:C.tick, "stroke-width":"0.6", opacity:"0.85"}));
+        if(showMonthLbl){
+          const mt = el("text", {x:tx, y:AXIS_Y + 16, "text-anchor":"middle", "font-size":10.5, fill:C.ink3, opacity:"0.85", "font-family":FONT});
+          mt.textContent = (m + 1) + "月";
+          svg.appendChild(mt);
+        }
+      }
+    }
+  }
+
+  const visible = EVENTS.filter(function(ev){
+    return ev.y >= state.start - 1 && ev.y <= state.end + 1 &&
+      (ev.lvl === 1 || (ev.lvl === 2 && span <= 70) || (ev.lvl === 3 && span <= 28));
+  });
+  const placed = [];
+  const laneEnd = [0,0,0,0,0,0,0,0];
+  const ordered = visible.slice().sort(function(a, b){ return a.y - b.y; });
+
+  ordered.forEach(function(ev, i){
+    const tx = x(ev.y);
+    const yearStr = String(yearOf(ev.y));
+    const wLabel = measure(yearStr, 11.5, 400) + measure(" " + ev.title, 13, 400) + 6;
+    let anchor, textX;
+    if(tx - wLabel / 2 < plotL + 2){ anchor = "start"; textX = tx - 6; }
+    else if(tx + wLabel / 2 > plotR - 2){ anchor = "end"; textX = tx + 6; }
+    else { anchor = "middle"; textX = tx; }
+    const leftX = anchor === "start" ? textX : (anchor === "end" ? textX - wLabel : textX - wLabel / 2);
+    const rightX = leftX + wLabel;
+    const order = (i % 2 === 0) ? [0,1,2,3,4,5,6,7] : [4,5,6,7,0,1,2,3];
+    let lane = -1;
+    for(let k = 0; k < order.length; k++){
+      const L = order[k];
+      if(laneEnd[L] + 8 < leftX){ lane = L; break; }
+    }
+    if(lane < 0){
+      lane = 0;
+      for(let k = 1; k < 8; k++){ if(laneEnd[k] < laneEnd[lane]) lane = k; }
+    }
+    laneEnd[lane] = rightX;
+    const isAbove = lane < 4;
+    const laneY = isAbove ? ABOVE[lane] : BELOW[lane - 4];
+    const th = thick(ev.y);
+    const edgeY = isAbove ? (YC - th) : (YC + th);
+    placed.push({ev:ev, x:tx, laneY:laneY, isAbove:isAbove, edgeY:edgeY, evEra:eraOf(ev.y), anchor:anchor, textX:textX});
+  });
+
+  placed.forEach(function(p){
+    const alpha = focusMatches(p.ev) ? 1 : 0.22;
+    const conn = el("line", {
+      x1:p.x, y1:p.laneY + (p.isAbove ? -11 : 11),
+      x2:p.x, y2:p.edgeY + (p.isAbove ? -5 : 5),
+      stroke:p.evEra.color, "stroke-width":"0.5", opacity:String(alpha * 0.55)
+    });
+    svg.appendChild(conn);
+
+    const g = el("g", {class:"node", "data-ev":p.ev.id, opacity:String(alpha)});
+    const r = p.ev.lvl === 1 ? 5.6 : (p.ev.lvl === 2 ? 4.4 : 3.6);
+    if(p.ev.lvl <= 2){
+      g.appendChild(el("circle", {cx:p.x, cy:YC, r:r + (p.ev.lvl === 1 ? 8 : 5.5), fill:p.evEra.color, opacity:"0.1", "pointer-events":"none"}));
+    }
+    g.appendChild(el("circle", {cx:p.x, cy:YC, r:r, fill:C.bg, stroke:p.evEra.color, "stroke-width":"2", class:"dot"}));
+    if(p.ev.lvl === 1){
+      g.appendChild(el("circle", {cx:p.x, cy:YC, r:r + 3.2, fill:"none", stroke:p.evEra.color, "stroke-width":"0.9", opacity:"0.45"}));
+    }
+
+    const t = el("text", {x:p.textX, y:p.laneY, "text-anchor":p.anchor, "dominant-baseline":"middle", "font-family":FONT});
+    const s1 = el("tspan", {fill:C.ink3, "font-size":"11.5"});
+    s1.textContent = String(yearOf(p.ev.y));
+    const s2 = el("tspan", {fill:C.ink, "font-size":"13"});
+    s2.textContent = " " + p.ev.title;
+    t.appendChild(s1); t.appendChild(s2);
+    g.appendChild(t);
+    svg.appendChild(g);
+  });
+
+  future.forEach(function(f){
+    if(f.year < state.start - 1 || f.year > state.end + 1) return;
+    const fx = x(f.year);
+    const wLabel = measure("预测 " + f.year, 11, 400) + measure(" " + f.title, 12.5, 400) + 6;
+    const g = el("g", {class:"node", "data-fut":f.id});
+    g.appendChild(el("circle", {cx:fx, cy:YC, r:5, fill:C.bg, stroke:C.accent, "stroke-width":"1.6", "stroke-dasharray":"3 3", class:"dot"}));
+    const anchor = fx > plotR - 90 ? "end" : "middle";
+    const t = el("text", {x:fx + (anchor === "end" ? 6 : 0), y:BELOW[3] + 14, "text-anchor":anchor, "font-size":12.5, fill:C.accent2, "font-family":FONT});
+    const s1 = el("tspan", {fill:C.accent, "font-size":"11"});
+    s1.textContent = "预测 " + f.year;
+    const s2 = el("tspan", {fill:C.ink, "font-size":"12.5"});
+    s2.textContent = " " + f.title;
+    t.appendChild(s1); t.appendChild(s2);
+    g.appendChild(t);
+    g.appendChild(el("line", {x1:fx, y1:YC + 5, x2:fx, y2:BELOW[3] + 7, stroke:C.accent, "stroke-width":"0.5", "stroke-dasharray":"2 3", opacity:"0.5"}));
+    svg.appendChild(g);
+  });
+
+  if(x(NOW_YEAR) < plotR - 130 && future.length === 0){
+    const hint = el("text", {x:(x(NOW_YEAR) + plotR) / 2, y:YC - 2, "text-anchor":"middle", "font-size":12, fill:C.accent, opacity:"0.75", "font-family":FONT});
+    hint.textContent = "未来 · 等你书写";
+    svg.appendChild(hint);
+  }
+
+  spanTxt.textContent = Math.round(span) + " 年";
+  zoomEl.value = String(Math.round(100 * Math.log(span / 94) / Math.log(4 / 94)));
+  mmUpdate();
+}
+
+/* 视图变化用 rAF 合帧：滚轮/拖拽/双指/滑轨在一帧内只重绘一次 */
+let rafPending = false;
+function scheduleRender(){
+  if(rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(function(){ rafPending = false; render(); });
+}
+function applyView(start, end){
+  const span = end - start;
+  if(start < 1935){ start = 1935; end = start + span; }
+  if(end > 2048){ end = 2048; start = end - span; }
+  state.start = start;
+  state.end = end;
+  scheduleRender();
+}
+
+function openPanel(){
+  panel.classList.add("open");
+  panel.setAttribute("aria-hidden", "false");
+}
+function closePanel(){
+  panel.classList.remove("open");
+  panel.setAttribute("aria-hidden", "true");
+  state.focus = null;
+  document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+  render();
+}
+
+function showEvent(id){
+  const ev = EVENTS.filter(function(e){ return e.id === id; })[0];
+  if(!ev) return;
+  const idx = EVENTS.indexOf(ev);
+  const prev = EVENTS[idx - 1], next = EVENTS[idx + 1];
+  const cat = CAT_COLOR[ev.cat] || C.ink2;
+  let html = "";
+  html += '<div class="p-kind">' + ev.cat + " · 时间之河</div>";
+  html += '<div class="p-year">' + yearOf(ev.y) + "</div>";
+  html += '<h2 class="p-title">' + ev.title + "</h2>";
+  html += '<span class="p-badge" style="color:' + cat + ';background:' + cat + '26">' + eraOf(ev.y).name + "</span>";
+  html += '<p class="p-body">' + ev.detail + "</p>";
+  html += '<div class="p-why"><span>它的意义</span>' + ev.why + "</div>";
+  html += '<div class="p-tags">' + ev.tags.map(function(t){
+    return '<span class="p-tag" data-tag="' + t + '">#' + t + "</span>";
+  }).join("") + "</div>";
+  html += '<div class="p-nav">';
+  html += prev ? '<button data-goto="' + prev.id + '">← ' + yearOf(prev.y) + " " + prev.title + "</button>" : "<button disabled>← 已是最早</button>";
+  html += next ? '<button data-goto="' + next.id + '" style="text-align:right">' + yearOf(next.y) + " " + next.title + " →</button>" : "<button disabled style='text-align:right'>已是最新 →</button>";
+  html += "</div>";
+  panelBody.innerHTML = html;
+  openPanel();
+}
+
+function showEra(id){
+  const era = ERAS.filter(function(a){ return a.id === id; })[0];
+  if(!era) return;
+  const list = EVENTS.filter(function(ev){ return ev.y >= era.from && ev.y < era.to; });
+  let html = "";
+  html += '<div class="p-kind">时代切片</div>';
+  html += '<div class="p-year">' + Math.floor(era.from) + "—" + Math.floor(era.to) + "</div>";
+  html += '<h2 class="p-title">' + era.name + "</h2>";
+  html += era.intro.map(function(p){ return '<p class="p-body">' + p + "</p>"; }).join("");
+  html += '<div class="p-why"><span>这一段的厚度</span>共 ' + list.length + " 个记录节点。河带的宽度由这段时期的事件密度与影响力换算而来。</div>";
+  html += "<ul class='p-list'>";
+  list.forEach(function(ev){
+    html += '<li data-goto="' + ev.id + '"><span class="y">' + yearOf(ev.y) + "</span><span>" + ev.title + "</span></li>";
+  });
+  html += "</ul>";
+  html += '<div class="p-tags">' + era.tags.map(function(t){
+    return '<span class="p-tag" data-tag="' + t + '">#' + t + "</span>";
+  }).join("") + "</div>";
+  panelBody.innerHTML = html;
+  openPanel();
+}
+
+function showTag(tag){
+  const list = EVENTS.filter(function(ev){ return ev.tags.indexOf(tag) >= 0; }).sort(function(a, b){ return a.y - b.y; });
+  let html = "";
+  html += '<div class="p-kind">关键词</div>';
+  html += '<div class="p-year">' + list.length + " 处</div>";
+  html += '<h2 class="p-title">#' + tag + "</h2>";
+  html += '<p class="p-body">时间轴上与「' + tag + '」相关的节点，按时间排序。点击任意一条跳到它的资料。</p>';
+  html += "<ul class='p-list'>";
+  list.forEach(function(ev){
+    html += '<li data-goto="' + ev.id + '"><span class="y">' + yearOf(ev.y) + "</span><span>" + ev.title + "</span></li>";
+  });
+  html += "</ul>";
+  panelBody.innerHTML = html;
+  openPanel();
+}
+
+function showFuture(f){
+  let html = "";
+  html += '<div class="p-kind">我的预测</div>';
+  html += '<div class="p-year">' + f.year + "</div>";
+  html += '<h2 class="p-title">' + f.title + "</h2>";
+  html += '<p class="p-body">' + (f.note || "（没有写说明）") + "</p>";
+  html += '<div class="p-why"><span>说明</span>这条是你在本机添加的预测，不属于史实；刷新页面仍会保留（存在浏览器本地）。</div>';
+  html += '<div class="p-nav"><button class="p-del" data-del="' + f.id + '">删除这条预测</button></div>';
+  panelBody.innerHTML = html;
+  openPanel();
+}
+
+document.getElementById("chips").innerHTML = CHIPS.map(function(c, i){
+  const cls = "chip" + (c.type === "era" ? " winter" : "");
+  return '<button class="' + cls + '" data-chiptype="' + c.type + '" data-value="' + (c.id || c.label) + '" data-i="' + i + '">' + c.label + "</button>";
+}).join("");
+
+document.getElementById("chips").addEventListener("click", function(e){
+  const btn = e.target.closest(".chip");
+  if(!btn) return;
+  const type = btn.dataset.chiptype, value = btn.dataset.value;
+  const on = btn.classList.contains("on");
+  document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+  if(on){ state.focus = null; closePanel(); return; }
+  btn.classList.add("on");
+  if(type === "era"){
+    state.focus = {type:"era", value:value};
+    render(); showEra(value);
+  }else{
+    state.focus = {type:"tag", value:value};
+    render(); showTag(value);
+  }
+});
+
+svg.addEventListener("click", function(e){
+  if(suppressClick){ suppressClick = false; return; }
+  const evNode = e.target.closest("[data-ev]");
+  if(evNode){ showEvent(evNode.getAttribute("data-ev")); return; }
+  const futNode = e.target.closest("[data-fut]");
+  if(futNode){
+    const f = future.filter(function(x0){ return x0.id === futNode.getAttribute("data-fut"); })[0];
+    if(f) showFuture(f);
+    return;
+  }
+  const eraNode = e.target.closest("[data-era]");
+  if(eraNode){
+    const id = eraNode.getAttribute("data-era");
+    state.focus = {type:"era", value:id};
+    document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+    render(); showEra(id);
+    return;
+  }
+  closePanel();
+});
+
+panelBody.addEventListener("click", function(e){
+  const go = e.target.closest("[data-goto]");
+  if(go){ showEvent(go.getAttribute("data-goto")); return; }
+  const tag = e.target.closest("[data-tag]");
+  if(tag){
+    const v = tag.getAttribute("data-tag");
+    state.focus = {type:"tag", value:v};
+    document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+    render(); showTag(v);
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if(del){
+    const id = del.getAttribute("data-del");
+    future = future.filter(function(f){ return f.id !== id; });
+    saveFuture(future);
+    closePanel();
+    return;
+  }
+});
+
+svg.addEventListener("wheel", function(e){
+  e.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  const plotW = rect.width - PADL - PADR;
+  const ratio = clamp((e.clientX - rect.left - PADL) / plotW, 0, 1);
+  const span = state.end - state.start;
+  const anchor = state.start + ratio * span;
+  const factor = e.deltaY > 0 ? 1.2 : 1 / 1.2;
+  const nSpan = clamp(span * factor, 4, 130);
+  const nStart = anchor - ratio * nSpan;
+  applyView(nStart, nStart + nSpan);
+}, {passive:false});
+
+/* —— 多指交互：单指拖拽平移，双指捏合缩放 ——
+   两指间距缩放视野（span ∝ 间距倒数），两指中点对应的年份保持不动；
+   抬起一指后剩余手指无缝接管为平移，不产生跳变。 */
+const pts = new Map();      // pointerId -> 最近 x 坐标
+let pinch = null;           // {d0, span0, anchorYear}
+let suppressClick = false;
+
+svg.addEventListener("pointerdown", function(e){
+  pts.set(e.pointerId, e.clientX);
+  if(pts.size === 2){
+    state.drag = null;
+    svg.style.cursor = "";
+    const arr = Array.from(pts.values());
+    const rect = svg.getBoundingClientRect();
+    const plotW = rect.width - PADL - PADR;
+    const cx = (arr[0] + arr[1]) / 2;
+    const ratio = clamp((cx - rect.left - PADL) / plotW, 0, 1);
+    pinch = {
+      d0: Math.max(24, Math.abs(arr[0] - arr[1])),
+      span0: state.end - state.start,
+      anchorYear: state.start + ratio * (state.end - state.start)
+    };
+  } else if(pts.size === 1){
+    if(e.target.closest(".node") || e.target.closest(".eraBand")) return;
+    state.drag = {x:e.clientX, start:state.start, end:state.end};
+    svg.style.cursor = "grabbing";
+  }
+});
+
+window.addEventListener("pointermove", function(e){
+  if(pts.has(e.pointerId)) pts.set(e.pointerId, e.clientX);
+  if(pinch && pts.size >= 2){
+    const arr = Array.from(pts.values());
+    const d = Math.max(24, Math.abs(arr[0] - arr[1]));
+    const nSpan = clamp(pinch.span0 * pinch.d0 / d, 4, 130);
+    const rect = svg.getBoundingClientRect();
+    const plotW = rect.width - PADL - PADR;
+    const cx = (arr[0] + arr[1]) / 2;
+    const ratio = clamp((cx - rect.left - PADL) / plotW, 0, 1);
+    const s = pinch.anchorYear - ratio * nSpan;
+    applyView(s, s + nSpan);
+    suppressClick = true;
+    return;
+  }
+  if(!state.drag) return;
+  const plotW = svg.getBoundingClientRect().width - PADL - PADR;
+  const span = state.drag.end - state.drag.start;
+  const dy = (e.clientX - state.drag.x) / plotW * span;
+  applyView(state.drag.start - dy, state.drag.end - dy);
+});
+
+function endPointer(e){
+  if(!pts.delete(e.pointerId)) return;
+  if(pts.size < 2) pinch = null;
+  if(pts.size === 1 && !state.drag){
+    const rest = Array.from(pts.values())[0];
+    state.drag = {x:rest, start:state.start, end:state.end};
+  }
+  if(pts.size === 0){ state.drag = null; svg.style.cursor = ""; }
+}
+window.addEventListener("pointerup", endPointer);
+window.addEventListener("pointercancel", endPointer);
+
+zoomEl.addEventListener("input", function(){
+  const v = Number(zoomEl.value) / 100;
+  const span = 94 * Math.pow(4 / 94, v);
+  const center = (state.start + state.end) / 2;
+  applyView(center - span / 2, center + span / 2);
+});
+
+let mmDrag = null;
+mmTrack.addEventListener("pointerdown", function(e){
+  e.preventDefault();
+  if(e.target !== mmWin){
+    const rect = mmTrack.getBoundingClientRect();
+    const yr = DML + (e.clientX - rect.left) / rect.width * (DMR - DML);
+    const sp = state.end - state.start;
+    applyView(yr - sp / 2, yr + sp / 2);
+  }
+  mmDrag = {x:e.clientX};
+  try{ mmTrack.setPointerCapture(e.pointerId); }catch(err){}
+});
+mmTrack.addEventListener("pointermove", function(e){
+  if(!mmDrag) return;
+  const rect = mmTrack.getBoundingClientRect();
+  const dy = (e.clientX - mmDrag.x) / rect.width * (DMR - DML);
+  if(dy){
+    mmDrag.x = e.clientX;
+    applyView(state.start + dy, state.end + dy);
+  }
+});
+["pointerup", "pointercancel"].forEach(function(t){
+  mmTrack.addEventListener(t, function(){ mmDrag = null; });
+});
+
+document.getElementById("themeBtn").addEventListener("click", function(){
+  setTheme(THEME === "night" ? "day" : "night");
+  render();
+});
+
+document.getElementById("step").addEventListener("change", function(e){
+  state.step = Number(e.target.value);
+  render();
+});
+
+document.getElementById("reset").addEventListener("click", function(){
+  state.step = 10;
+  document.getElementById("step").value = "10";
+  state.focus = null;
+  document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+  closePanel();
+  applyView(1938, 2032);
+});
+
+document.getElementById("pClose").addEventListener("click", closePanel);
+
+const modal = document.getElementById("modal");
+document.getElementById("addFut").addEventListener("click", function(){
+  document.getElementById("fTitle").value = "";
+  document.getElementById("fNote").value = "";
+  document.getElementById("fYear").value = "2028";
+  modal.classList.add("open");
+});
+document.getElementById("mCancel").addEventListener("click", function(){
+  modal.classList.remove("open");
+});
+document.getElementById("mSave").addEventListener("click", function(){
+  const year = Number(document.getElementById("fYear").value);
+  const title = document.getElementById("fTitle").value.trim();
+  const note = document.getElementById("fNote").value.trim();
+  if(!title){
+    document.getElementById("fTitle").focus();
+    return;
+  }
+  future.push({id:"f" + Date.now(), year:clamp(year, 2027, 2035), title:title, note:note});
+  saveFuture(future);
+  modal.classList.remove("open");
+  const span = state.end - state.start;
+  if(state.end < 2032) applyView(NOW_YEAR - span * 0.35, NOW_YEAR + span * 0.65);
+  else render();
+});
+modal.addEventListener("click", function(e){
+  if(e.target === modal) modal.classList.remove("open");
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ modal.classList.remove("open"); closePanel(); }
+});
+
+window.addEventListener("resize", function(){ render(); });
+
+(function(){
+  const m = location.hash.match(/(\d{3,4})[-_](\d{3,4})/);
+  if(m){
+    const a = Number(m[1]), b = Number(m[2]);
+    if(b > a && b - a <= 130 && a >= 1900 && b <= 2050){ state.start = a; state.end = b; }
+  }
+})();
+
+let savedTheme = "night";
+try{ savedTheme = localStorage.getItem("qz_ai_timeline_theme") || "night"; }catch(e){}
+if(location.search.indexOf("theme=day") >= 0) savedTheme = "day";
+if(location.search.indexOf("theme=night") >= 0) savedTheme = "night";
+setTheme(savedTheme);
+
+/* —— 版权署名：改这一个常量，页面页脚、SVG 元数据、控制台彩蛋会同步更新 —— */
+const COPYRIGHT = "© 2026 《AI 发展史 · 时间之河》 · 原创设计，转载请注明出处 · AESCOM";
+(function(){
+  const credit = document.getElementById("credit");
+  if(credit) credit.textContent = COPYRIGHT;
+  try{
+    console.log("%c时间之河%c 1943 — 2026\n" + COPYRIGHT,
+      "font:700 15px 'Songti SC',serif;color:#C9A227",
+      "font:12px sans-serif;color:#8a8a8a",
+      "font:11px sans-serif;color:#6a6a6a");
+  }catch(e){}
+})();
+
+render();
+})();
+</script>
+
+
+</body></html>
